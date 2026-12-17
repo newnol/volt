@@ -973,6 +973,8 @@
       
         
       
+        
+      
     
     
     
@@ -1171,6 +1173,34 @@
     
   
     0006: Empirical Ablation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0007-subagents-as-extension/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0007: Sub-Agents as Extension
   
 
     
@@ -3348,9 +3378,12 @@
     <span class="n">extension_configs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">skills_dirs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">tools</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ToolSpec</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">allowed_tools</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">mcp_servers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">MCPServerConfig</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">sessions_dir</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">resume_session</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">parent_session_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">parent_cancel_token</span><span class="p">:</span> <span class="n">CancelToken</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">approve_project</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">bash_only</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">headless</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -3362,6 +3395,8 @@
 </code></pre></div>
 <ul>
 <li><code>extensions</code>: Accepts paths on disk or inline <code>(ExtensionManifest, activate_fn)</code> tuples.</li>
+<li><code>allowed_tools</code>: Optional whitelist restricting tools registered in <code>ToolRegistry</code> (used cleanly by extensions like <code>subagents</code> to isolate read-only roles).</li>
+<li><code>parent_session_id</code> / <code>parent_cancel_token</code>: Links a child session header and one-way <code>CancelToken.create_child()</code> cancellation without coupling core to orchestration logic.</li>
 <li><code>approve_project</code>: Set <code>True</code> to allow project-local <code>.volt/</code> resources in trusted directories, <code>False</code> to block them, or <code>None</code> to apply the profile default via <code>ProjectTrustManager</code>.</li>
 <li><code>backend</code>: String spec (<code>"sandboxed_local"</code>, <code>"docker_hardened"</code>, <code>"modal"</code>, <code>"kubernetes"</code>, <code>"ci_runner"</code>, or upstream names like <code>"local"</code>, <code>"docker"</code>) or an already-instantiated backend object.</li>
 <li><code>model</code>: Model ID string, upstream <code>Model</code> instance, or <code>HarnessModel</code>.</li>

@@ -808,6 +808,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#official-extension-ecosystem-volt-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Official Extension Ecosystem (volt-extensions)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1034,6 +1045,8 @@
       
         
       
+        
+      
     
     
     
@@ -1232,6 +1245,34 @@
     
   
     0006: Empirical Ablation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0007-subagents-as-extension/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0007: Sub-Agents as Extension
   
 
     
@@ -3398,6 +3439,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#official-extension-ecosystem-volt-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Official Extension Ecosystem (volt-extensions)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3587,6 +3639,12 @@ volt<span class="w"> </span>ext<span class="w"> </span><span class="nb">enable</
 <li><a href="https://github.com/newnol/volt/blob/main/examples/extensions/git_checkpoint.py"><code>git_checkpoint.py</code></a> — Records session checkpoints on task/tool events.</li>
 <li><a href="https://github.com/newnol/volt/blob/main/examples/extensions/cost_telemetry.py"><code>cost_telemetry.py</code></a> — Observes model requests/responses and task metrics.</li>
 </ul>
+<h2 id="official-extension-ecosystem-volt-extensions">Official Extension Ecosystem (<code>volt-extensions</code>)</h2>
+<p>Install curated Pi-inspired extensions (including <code>subagents</code> for isolated <code>scout</code>/<code>reviewer</code>/<code>worker</code> delegation, <code>plan-guard</code> for read-only planning, and production safety/telemetry extensions) from <a href="https://github.com/newnol/volt-extensions"><code>newnol/volt-extensions</code></a>:</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"git+https://github.com/newnol/volt-extensions.git"</span>
+volt<span class="w"> </span>ext<span class="w"> </span>list
+</code></pre></div>
+<p>See <a href="../adr/0007-subagents-as-extension/">ADR 0007</a> for why sub-agent delegation lives in <code>volt-extensions</code> rather than inside <code>HarnessAgent</code>.</p>
 
 
 

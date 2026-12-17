@@ -922,10 +922,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#merging-upstream-changes" class="md-nav__link">
+  <a href="#automated-upstream-sync-pipeline" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Merging Upstream Changes
+        Automated Upstream Sync Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-merge-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual Merge Workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compatibility-contract-with-volt-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibility Contract with volt-extensions
       
     </span>
   </a>
@@ -960,6 +982,8 @@
   
     
     
+      
+        
       
         
       
@@ -1171,6 +1195,34 @@
     
   
     0006: Empirical Ablation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adr/0007-subagents-as-extension/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0007: Sub-Agents as Extension
   
 
     
@@ -3255,10 +3307,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#merging-upstream-changes" class="md-nav__link">
+  <a href="#automated-upstream-sync-pipeline" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Merging Upstream Changes
+        Automated Upstream Sync Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-merge-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual Merge Workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compatibility-contract-with-volt-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibility Contract with volt-extensions
       
     </span>
   </a>
@@ -3317,19 +3391,18 @@
 <li><strong>Additive upstream changes only</strong>:</li>
 <li>Explicit <code>import litellm.cost_calculator  # noqa: F401</code> in <code>src/minisweagent/models/{litellm_model.py,portkey_model.py,portkey_response_model.py}</code> for <code>litellm==1.114.0</code> lazy-import compatibility.</li>
 <li>Registration of <code>"harness": "minisweagent.harness.core.HarnessAgent"</code> in <code>src/minisweagent/agents/__init__.py</code>.</li>
-<li>Additive entries in <code>pyproject.toml</code> (<code>name = "volt"</code>, <code>jsonschema&gt;=4.20</code>, optional extras <code>[mcp]</code> and <code>[k8s]</code>, <code>volt*</code> package discovery, and <code>volt</code> entrypoint) plus <code>NOTICE.md</code>.</li>
-<li><strong>Unmodified root <code>README.md</code></strong>: Kept identical to upstream in accordance with <code>AGENTS.md</code> Rule 6.</li>
+<li>Additive entries in <code>pyproject.toml</code> (<code>name = "volt"</code>, <code>jsonschema&gt;=4.20</code>, optional extras <code>[mcp]</code> and <code>[k8s]</code>, <code>volt*</code> package discovery, and <code>volt</code> entrypoint), <code>NOTICE.md</code>, and Volt brand assets / <code>README.md</code>.</li>
 </ul>
-<h2 id="merging-upstream-changes">Merging Upstream Changes</h2>
-<p>Configure and fetch the <code>upstream</code> remote:</p>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>remote<span class="w"> </span>-v
-<span class="c1"># upstream  https://github.com/SWE-agent/mini-swe-agent.git</span>
-
-git<span class="w"> </span>fetch<span class="w"> </span>upstream
-git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>HEAD..upstream/main
+<h2 id="automated-upstream-sync-pipeline">Automated Upstream Sync Pipeline</h2>
+<p>Volt includes both a local inspection script (<a href="https://github.com/newnol/volt/blob/main/scripts/sync_upstream.py"><code>scripts/sync_upstream.py</code></a>) and a scheduled GitHub Actions workflow (<a href="https://github.com/newnol/volt/blob/main/.github/workflows/upstream-sync.yaml"><code>.github/workflows/upstream-sync.yaml</code></a>, weekly on Mondays at <code>06:00 UTC</code> + manual <code>workflow_dispatch</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Inspect pending upstream commits and touchpoint overlaps locally</span>
+python<span class="w"> </span>scripts/sync_upstream.py
+python<span class="w"> </span>scripts/sync_upstream.py<span class="w"> </span>--json
 </code></pre></div>
-<p>Merge upstream updates on a dedicated branch:</p>
+<p>When upstream commits are detected, CI performs a dry-run <code>git merge --no-commit --no-ff upstream/main</code>, runs the Volt core/harness <code>pytest</code> suite and <code>volt bench verify-baseline</code>, and opens a tracking issue labeled <code>upstream-sync</code>.</p>
+<h2 id="manual-merge-workflow">Manual Merge Workflow</h2>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>sync/upstream-main
+python<span class="w"> </span>scripts/sync_upstream.py
 git<span class="w"> </span>merge<span class="w"> </span>upstream/main
 </code></pre></div>
 <p>Expected merge touchpoints:</p>
@@ -3338,13 +3411,20 @@ git<span class="w"> </span>merge<span class="w"> </span>upstream/main
 <li><code>src/minisweagent/agents/__init__.py</code> (retain the <code>"harness"</code> mapping entry).</li>
 <li><code>src/minisweagent/models/*</code> (verify whether newer <code>litellm</code> releases still require explicit <code>import litellm.cost_calculator</code>).</li>
 </ul>
+<h2 id="compatibility-contract-with-volt-extensions">Compatibility Contract with <code>volt-extensions</code></h2>
+<p>Extensions hosted in <a href="https://github.com/newnol/volt-extensions"><code>newnol/volt-extensions</code></a> declare semantic compatibility against <code>HARNESS_API_VERSION</code> (<code>"1.0.0"</code> in <code>minisweagent.harness.extensions</code>):</p>
+<ul>
+<li>Extension manifests use <code>api_version = "&gt;=1.0.0,&lt;2.0.0"</code>.</li>
+<li>Breaking changes to <code>HookBus</code>, <code>ExtensionAPI</code>, <code>ToolSpec</code>, or <code>volt.create_session</code> require bumping <code>HARNESS_API_VERSION</code> major version, keeping upstream <code>minisweagent</code> updates backwards-compatible for extension packages.</li>
+</ul>
 <h2 id="post-merge-verification-gate">Post-Merge Verification Gate</h2>
-<p>After resolving any merge conflicts, verify both upstream parity and harness extensions:</p>
 <div class="highlight"><pre><span></span><code><span class="nv">MSWEA_SILENT_STARTUP</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">MSWEA_CONFIGURED</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span>.venv/bin/pytest<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>tests/harness<span class="w"> </span>examples/extension_template/test_extension.py<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>tests/agents<span class="w"> </span>tests/config<span class="w"> </span>tests/models<span class="w"> </span>tests/utils<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>tests/environments/test_local.py<span class="w"> </span>tests/environments/test_init.py<span class="w"> </span>tests/test_init.py<span class="w"> </span>-q
 
+.venv/bin/ruff<span class="w"> </span>check<span class="w"> </span>src<span class="w"> </span>tests/harness<span class="w"> </span>examples<span class="w"> </span>scripts
+.venv/bin/mkdocs<span class="w"> </span>build<span class="w"> </span>--strict<span class="w"> </span>-d<span class="w"> </span>/tmp/volt-site<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>/tmp/volt-site
 .venv/bin/mini<span class="w"> </span>--help
 .venv/bin/volt<span class="w"> </span>doctor<span class="w"> </span>--json
 .venv/bin/volt<span class="w"> </span>bench<span class="w"> </span>verify-baseline<span class="w"> </span>--attempts<span class="w"> </span><span class="m">3</span>
