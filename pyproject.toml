@@ -100,6 +100,7 @@ mini = "minisweagent.run.mini:app"
 mini-swe-agent = "minisweagent.run.mini:app"
 mini-extra = "minisweagent.run.utilities.mini_extra:main"
 mini-e= "minisweagent.run.utilities.mini_extra:main"
+mini-agent = "mini_agent.cli:app"
 
 [tool.setuptools]
 include-package-data = true

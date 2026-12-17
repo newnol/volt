@@ -134,7 +134,7 @@ class HarnessAgent:
     def _emit_hook(self, hook_name: str, payload: Any) -> Any:
         if self.hook_bus is None:
             return payload
-        result = self.hook_bus.dispatch(hook_name, payload, agent=self)
+        result = self.hook_bus.dispatch(hook_name, payload, agent=self, session=self.session_manager)
         self.metrics.extension_overhead_ms = self.hook_bus.total_overhead_ms
         return result
 
