@@ -1,5 +1,15 @@
 """Top-level Python SDK package for the Research-First Extensible Agent Harness."""
 
+import os
+import sys
+from pathlib import Path
+
+if Path(sys.argv[0]).name.startswith("mini-agent") or any(
+    flag in sys.argv for flag in ("--json", "--json-stream", "--headless")
+):
+    os.environ.setdefault("MSWEA_SILENT_STARTUP", "1")
+    os.environ.setdefault("MSWEA_CONFIGURED", "true")
+
 from minisweagent import __version__
 from minisweagent.harness.backends import (
     BackendSecurityConfig,
