@@ -19,6 +19,7 @@ from rich.table import Table
 
 from minisweagent import __version__, global_config_dir, global_config_file
 from minisweagent.config import get_config_from_spec
+from minisweagent.harness.adapters import AdapterRegistry
 from minisweagent.harness.backends import get_backend
 from minisweagent.harness.extensions import ExtensionManifest, ExtensionRuntime
 from minisweagent.harness.hooks import HookType
@@ -54,6 +55,7 @@ session_app = typer.Typer(help="Manage persistent tree sessions.", no_args_is_he
 ext_app = typer.Typer(help="Discover, validate, enable, disable, and scaffold extensions.", no_args_is_help=True)
 skill_app = typer.Typer(help="Discover, validate, inspect, and scaffold SKILL.md skills.", no_args_is_help=True)
 mcp_app = typer.Typer(help="Configure and test optional MCP servers.", no_args_is_help=True)
+adapt_app = typer.Typer(help="Adapt and convert external plugins, skills, MCP configs, and tools.", no_args_is_help=True)
 bench_app = typer.Typer(help="Run baseline verification, ablations, integrity scans, and reports.", no_args_is_help=True)
 
 app.add_typer(config_app, name="config")
@@ -61,6 +63,7 @@ app.add_typer(session_app, name="session")
 app.add_typer(ext_app, name="ext")
 app.add_typer(skill_app, name="skill")
 app.add_typer(mcp_app, name="mcp")
+app.add_typer(adapt_app, name="adapt")
 app.add_typer(bench_app, name="bench")
 
 
@@ -835,6 +838,8 @@ def cmd_doctor(
         project_file=resolved_cwd / ".volt" / "mcp.json",
         project_trusted=trust.trusted,
     )
+    adapter_reg = AdapterRegistry()
+    adapter_diags = adapter_reg.discover_entry_points()
 
     backends_status = {
         "sandboxed_local": get_backend("sandboxed_local", {"cwd": str(resolved_cwd)}).healthcheck(),
@@ -869,6 +874,11 @@ def cmd_doctor(
             "diagnostics": [{"path": str(d.path), "code": d.code, "message": d.message} for d in skill_mgr.diagnostics],
         },
         "mcp": {"configured_servers": len(mcp_servers), "diagnostics": mcp_diags},
+        "adapters": {
+            "ecosystem": len(adapter_reg.list_ecosystem_adapters()),
+            "tool": len(adapter_reg.list_tool_adapters()),
+            "diagnostics": [vars(d) for d in adapter_diags],
+        },
         "backends": backends_status,
         "secret_redaction_self_test": redaction_ok,
     }
@@ -1041,6 +1051,124 @@ def cmd_bench_report(results_json: Path) -> None:
             f"pass@k={agg.pass_at_k:.1%} pass^k={agg.pass_hat_k:.1%} "
             f"ext_ms={agg.mean_extension_overhead_ms:.3f}"
         )
+
+
+@adapt_app.command("list")
+def cmd_adapt_list(
+    json_output: bool = typer.Option(False, "--json"),
+) -> None:
+    """List built-in and installed entry-point ecosystem/tool adapters."""
+    if json_output:
+        _silence_logs_for_json()
+    reg = AdapterRegistry()
+    diags = reg.discover_entry_points()
+    payload = {
+        "ecosystem_adapters": [
+            {"name": a.name, "priority": int(a.priority), "description": a.description}
+            for a in reg.list_ecosystem_adapters()
+        ],
+        "tool_adapters": [
+            {"name": a.name, "description": a.description}
+            for a in reg.list_tool_adapters()
+        ],
+        "diagnostics": [vars(d) for d in diags],
+    }
+    if json_output:
+        _emit_json(payload)
+        return
+    table = Table(title="Volt Adapters")
+    table.add_column("Kind")
+    table.add_column("Name")
+    table.add_column("Priority")
+    table.add_column("Description")
+    for item in payload["ecosystem_adapters"]:
+        table.add_row("ecosystem", str(item["name"]), str(item["priority"]), str(item["description"]))
+    for item in payload["tool_adapters"]:
+        table.add_row("tool", str(item["name"]), "-", str(item["description"]))
+    console.print(table)
+
+
+@adapt_app.command("inspect")
+def cmd_adapt_inspect(
+    source: Path,
+    adapter: str | None = typer.Option(None, "--adapter", help="Force a specific ecosystem adapter name."),
+    json_output: bool = typer.Option(False, "--json"),
+) -> None:
+    """Detect matching adapters and preview conversion without writing files."""
+    if json_output:
+        _silence_logs_for_json()
+    reg = AdapterRegistry()
+    ep_diags = reg.discover_entry_points()
+    resolved = source.resolve()
+    matched = [a.name for a in reg.detect(resolved)]
+    try:
+        bundle = reg.convert(resolved, adapter=adapter)
+    except KeyError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    payload = {
+        "detected_adapters": matched,
+        "bundle": bundle.summary(),
+        "entrypoint_diagnostics": [vars(d) for d in ep_diags],
+    }
+    has_error = bundle.source_format == "unknown" or any(d.severity == "error" for d in bundle.diagnostics)
+    if json_output:
+        _emit_json(payload)
+    else:
+        console.print(f"Detected: {', '.join(matched) or '(none)'}")
+        console.print(json.dumps(bundle.summary(), indent=2))
+    if has_error:
+        raise typer.Exit(code=1)
+
+
+@adapt_app.command("convert")
+def cmd_adapt_convert(
+    source: Path,
+    to: Path | None = typer.Option(None, "--to", help="Destination project directory (defaults to current working directory)."),
+    adapter: str | None = typer.Option(None, "--adapter", help="Force a specific ecosystem adapter name."),
+    dry_run: bool = typer.Option(False, "--dry-run", help="Preview files to write without modifying disk."),
+    overwrite: bool = typer.Option(False, "--overwrite", help="Overwrite existing converted files."),
+    json_output: bool = typer.Option(False, "--json"),
+) -> None:
+    """Convert an external plugin/skill/config directory or file into .volt/ artifacts."""
+    if json_output:
+        _silence_logs_for_json()
+    reg = AdapterRegistry()
+    ep_diags = reg.discover_entry_points()
+    resolved_src = source.resolve()
+    try:
+        bundle = reg.convert(resolved_src, adapter=adapter)
+    except KeyError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+
+    no_match = bundle.source_format == "unknown"
+    report = reg.materialize(bundle, (to or Path.cwd()).resolve(), dry_run=dry_run, overwrite=overwrite) if not no_match else None
+    payload = {
+        "bundle": bundle.summary(),
+        "materialize": (
+            {
+                "dest": str(report.dest),
+                "dry_run": report.dry_run,
+                "written": report.written,
+                "skipped": report.skipped,
+                "warnings": report.warnings,
+            }
+            if report is not None
+            else None
+        ),
+        "entrypoint_diagnostics": [vars(d) for d in ep_diags],
+    }
+    if json_output:
+        _emit_json(payload)
+    else:
+        if report is not None:
+            console.print(
+                f"Converted via '{bundle.source_format}' -> {report.dest} "
+                f"(written={len(report.written)}, skipped={len(report.skipped)}, dry_run={report.dry_run})"
+            )
+        for diag in bundle.diagnostics:
+            console.print(f"[{diag.severity}] {diag.code}: {diag.message}")
+    if no_match:
+        raise typer.Exit(code=1)
 
 
 if __name__ == "__main__":

@@ -66,6 +66,7 @@ nav:
     - "Installation": harness/installation.md
     - "Configuration": harness/configuration.md
     - "Extensions": harness/extensions.md
+    - "Adapters & Converters": harness/adapters.md
     - "Python SDK": harness/sdk.md
     - "Environments": harness/environments.md
     - "Security Model": harness/security.md
@@ -81,6 +82,7 @@ nav:
       - "0005: Optional MCP & Framing": harness/adr/0005-optional-mcp-and-untrusted-output-framing.md
       - "0006: Empirical Ablation": harness/adr/0006-empirical-ablation-and-model-conformity.md
       - "0007: Sub-Agents as Extension": harness/adr/0007-subagents-as-extension.md
+      - "0008: Universal Adapter Protocol": harness/adr/0008-universal-adapter-protocol.md
   - Upstream mini-swe-agent:
     - "Quick start": quickstart.md
     - "Command line usage":

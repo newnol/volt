@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from minisweagent import global_config_dir
+from minisweagent.harness.adapters import adapt_tool
 from minisweagent.harness.backends import get_backend
 from minisweagent.harness.builtin_tools import register_builtin_tools
 from minisweagent.harness.context import (
@@ -214,7 +215,7 @@ def create_session(
     disabled_extensions: set[str] | None = None,
     extension_configs: dict[str, dict[str, Any]] | None = None,
     skills_dirs: list[Path] | None = None,
-    tools: list[ToolSpec] | None = None,
+    tools: list[Any] | None = None,
     allowed_tools: list[str] | set[str] | None = None,
     mcp_servers: list[MCPServerConfig | dict[str, Any]] | None = None,
     sessions_dir: Path | None = None,
@@ -285,7 +286,7 @@ def create_session(
         tool_registry = ToolRegistry(bash_only=active_profile.bash_only)
         register_builtin_tools(tool_registry, workspace_root=resolved_cwd, skill_manager=skill_mgr)
         for custom_tool in tools or []:
-            tool_registry.register(custom_tool, replace=True)
+            tool_registry.register(adapt_tool(custom_tool), replace=True)
 
         def _default_confirm(spec: ToolSpec, args: dict[str, Any]) -> bool:
             if active_profile.confirmation_mode == "yolo":
