@@ -1,5 +1,18 @@
 """Research-first extensible harness layers built on mini-swe-agent protocols."""
 
+from minisweagent.harness.backends import (
+    BackendSecurityConfig,
+    BackendUnavailableError,
+    CIRunnerBackend,
+    DockerBackend,
+    ExecutionBackend,
+    KubernetesBackend,
+    ModalBackend,
+    NetworkPolicy,
+    SandboxedLocalBackend,
+    build_sanitized_env,
+    get_backend,
+)
 from minisweagent.harness.builtin_tools import register_builtin_tools
 from minisweagent.harness.context import (
     ContextBudgeter,
@@ -42,6 +55,9 @@ from minisweagent.harness.types import (
 
 __all__ = [
     "ActivatedSkill",
+    "BackendSecurityConfig",
+    "BackendUnavailableError",
+    "CIRunnerBackend",
     "CancelToken",
     "CancelledExecution",
     "ContextBudgeter",
@@ -50,8 +66,10 @@ __all__ = [
     "ContextCompressor",
     "ContextContribution",
     "ContextPipeline",
+    "DockerBackend",
     "DropEmptyMessagesFilter",
     "ElideStaleToolOutputsFilter",
+    "ExecutionBackend",
     "ExecutionPhase",
     "ExtensionAPI",
     "ExtensionDiagnostic",
@@ -66,7 +84,10 @@ __all__ = [
     "HookBus",
     "HookContext",
     "HookType",
+    "KubernetesBackend",
+    "ModalBackend",
     "ModelCapabilities",
+    "NetworkPolicy",
     "Permission",
     "PermissionDeniedError",
     "ProjectTrustManager",
@@ -74,6 +95,7 @@ __all__ = [
     "RepoContextProvider",
     "ResourceLimits",
     "RunMetrics",
+    "SandboxedLocalBackend",
     "SecretRedactor",
     "SessionEntry",
     "SessionHeader",
@@ -91,6 +113,8 @@ __all__ = [
     "ToolRegistry",
     "ToolSpec",
     "TrustDecision",
+    "build_sanitized_env",
+    "get_backend",
     "register_builtin_tools",
     "tool",
 ]
