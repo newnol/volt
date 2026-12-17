@@ -223,7 +223,7 @@ class HarnessAgent:
                     self._set_phase(ExecutionPhase.CANCELLED)
                     self.add_messages(*e.messages)
                 except Submitted as e:
-                    if self.hook_bus is not None:
+                    if self.hook_bus is not None and not getattr(e, "_validated", False):
                         submission = e.messages[0].get("extra", {}).get("submission", "")
                         verdict = self._emit_hook(
                             "output_validate",
@@ -372,6 +372,7 @@ class HarnessAgent:
                             }
                         )
                         continue
+                    e._validated = True  # type: ignore[attr-defined]
                 if outputs:
                     self.add_messages(
                         *self.model.format_observation_messages(message, outputs, self.get_template_vars())
