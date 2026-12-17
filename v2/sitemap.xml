@@ -1,283 +1,283 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-         <loc>https://mini-swe-agent.com/latest/</loc>
+         <loc>https://newnol.github.io/volt/latest/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/SECURITY/</loc>
+         <loc>https://newnol.github.io/volt/latest/SECURITY/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/_footer/</loc>
+         <loc>https://newnol.github.io/volt/latest/_footer/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/contributing/</loc>
+         <loc>https://newnol.github.io/volt/latest/contributing/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/faq/</loc>
+         <loc>https://newnol.github.io/volt/latest/faq/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/quickstart/</loc>
+         <loc>https://newnol.github.io/volt/latest/quickstart/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/advanced/control_flow/</loc>
+         <loc>https://newnol.github.io/volt/latest/advanced/control_flow/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/advanced/cookbook/</loc>
+         <loc>https://newnol.github.io/volt/latest/advanced/cookbook/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/advanced/environments/</loc>
+         <loc>https://newnol.github.io/volt/latest/advanced/environments/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/advanced/global_configuration/</loc>
+         <loc>https://newnol.github.io/volt/latest/advanced/global_configuration/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/advanced/v2_migration/</loc>
+         <loc>https://newnol.github.io/volt/latest/advanced/v2_migration/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/advanced/yaml_configuration/</loc>
+         <loc>https://newnol.github.io/volt/latest/advanced/yaml_configuration/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/harness/</loc>
+         <loc>https://newnol.github.io/volt/latest/harness/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/harness/architecture/</loc>
+         <loc>https://newnol.github.io/volt/latest/harness/architecture/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/harness/baseline/</loc>
+         <loc>https://newnol.github.io/volt/latest/harness/baseline/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/harness/benchmarking/</loc>
+         <loc>https://newnol.github.io/volt/latest/harness/benchmarking/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/harness/configuration/</loc>
+         <loc>https://newnol.github.io/volt/latest/harness/configuration/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/harness/contributing/</loc>
+         <loc>https://newnol.github.io/volt/latest/harness/contributing/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/harness/environments/</loc>
+         <loc>https://newnol.github.io/volt/latest/harness/environments/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/harness/extensions/</loc>
+         <loc>https://newnol.github.io/volt/latest/harness/extensions/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/harness/installation/</loc>
+         <loc>https://newnol.github.io/volt/latest/harness/installation/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/harness/reproducibility/</loc>
+         <loc>https://newnol.github.io/volt/latest/harness/reproducibility/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/harness/sdk/</loc>
+         <loc>https://newnol.github.io/volt/latest/harness/sdk/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/harness/security/</loc>
+         <loc>https://newnol.github.io/volt/latest/harness/security/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/harness/upstream-sync/</loc>
+         <loc>https://newnol.github.io/volt/latest/harness/upstream-sync/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/harness/vision/</loc>
+         <loc>https://newnol.github.io/volt/latest/harness/vision/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/harness/adr/0001-composition-and-upstream-compatibility/</loc>
+         <loc>https://newnol.github.io/volt/latest/harness/adr/0001-composition-and-upstream-compatibility/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/harness/adr/0002-deterministic-hooks-and-fault-containment/</loc>
+         <loc>https://newnol.github.io/volt/latest/harness/adr/0002-deterministic-hooks-and-fault-containment/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/harness/adr/0003-lazy-skills-and-context-budgeting/</loc>
+         <loc>https://newnol.github.io/volt/latest/harness/adr/0003-lazy-skills-and-context-budgeting/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/harness/adr/0004-jsonl-tree-sessions-and-secret-redaction/</loc>
+         <loc>https://newnol.github.io/volt/latest/harness/adr/0004-jsonl-tree-sessions-and-secret-redaction/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/harness/adr/0005-optional-mcp-and-untrusted-output-framing/</loc>
+         <loc>https://newnol.github.io/volt/latest/harness/adr/0005-optional-mcp-and-untrusted-output-framing/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/harness/adr/0006-empirical-ablation-and-model-conformity/</loc>
+         <loc>https://newnol.github.io/volt/latest/harness/adr/0006-empirical-ablation-and-model-conformity/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/models/local_models/</loc>
+         <loc>https://newnol.github.io/volt/latest/models/local_models/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/models/quickstart/</loc>
+         <loc>https://newnol.github.io/volt/latest/models/quickstart/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/models/troubleshooting/</loc>
+         <loc>https://newnol.github.io/volt/latest/models/troubleshooting/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/agents/default/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/agents/default/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/agents/interactive/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/agents/interactive/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/environments/bubblewrap/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/environments/bubblewrap/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/environments/contree/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/environments/contree/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/environments/docker/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/environments/docker/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/environments/local/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/environments/local/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/environments/singularity/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/environments/singularity/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/environments/swerex_docker/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/environments/swerex_docker/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/environments/swerex_modal/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/environments/swerex_modal/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/models/extra/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/models/extra/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/models/litellm/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/models/litellm/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/models/litellm_response_toolcall/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/models/litellm_response_toolcall/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/models/openrouter/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/models/openrouter/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/models/overview/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/models/overview/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/models/portkey/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/models/portkey/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/models/portkey_response/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/models/portkey_response/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/models/requesty/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/models/requesty/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/models/test_models/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/models/test_models/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/models/utils/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/models/utils/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/run/config/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/run/config/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/run/hello_world/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/run/hello_world/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/run/inspector/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/run/inspector/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/run/mini/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/run/mini/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/run/mini_extra/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/run/mini_extra/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/run/programbench/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/run/programbench/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/run/swebench/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/run/swebench/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/reference/run/swebench_single/</loc>
+         <loc>https://newnol.github.io/volt/latest/reference/run/swebench_single/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/usage/config/</loc>
+         <loc>https://newnol.github.io/volt/latest/usage/config/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/usage/inspector/</loc>
+         <loc>https://newnol.github.io/volt/latest/usage/inspector/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/usage/mini/</loc>
+         <loc>https://newnol.github.io/volt/latest/usage/mini/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/usage/output_files/</loc>
+         <loc>https://newnol.github.io/volt/latest/usage/output_files/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/usage/programbench/</loc>
+         <loc>https://newnol.github.io/volt/latest/usage/programbench/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/usage/python_bindings/</loc>
+         <loc>https://newnol.github.io/volt/latest/usage/python_bindings/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
-         <loc>https://mini-swe-agent.com/latest/usage/swebench/</loc>
+         <loc>https://newnol.github.io/volt/latest/usage/swebench/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
 </urlset>
