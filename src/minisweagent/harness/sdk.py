@@ -323,6 +323,7 @@ def create_session(
             project_dir=resolved_cwd / ".volt" / "extensions" if active_profile.enable_extensions else None,
             project_trusted=trust_decision.trusted,
             explicit_paths=explicit_paths,
+            discover_entry_points=active_profile.enable_extensions,
         )
         for item in extensions or []:
             if isinstance(item, tuple):

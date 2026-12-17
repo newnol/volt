@@ -422,6 +422,7 @@ def cmd_ext_list(
         user_dir=cfg_dir / "extensions",
         project_dir=resolved_cwd / ".volt" / "extensions",
         project_trusted=approve,
+        discover_entry_points=True,
     )
     rt.activate_all()
     payload = {
@@ -825,6 +826,7 @@ def cmd_doctor(
         user_dir=cfg_dir / "extensions",
         project_dir=resolved_cwd / ".volt" / "extensions",
         project_trusted=trust.trusted,
+        discover_entry_points=True,
     )
     skill_mgr = SkillManager()
     skill_mgr.discover_standard_locations(cwd=resolved_cwd, user_config_dir=cfg_dir, project_trusted=trust.trusted)
