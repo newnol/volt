@@ -45,6 +45,7 @@ dependencies = [
     "prompt_toolkit",
     "datasets",
     "openai != 1.100.0,!=1.100.1",  # https://github.com/SWE-agent/mini-swe-agent/issues/446
+    "jsonschema>=4.20",
 ]
 
 [project.optional-dependencies]
@@ -81,6 +82,14 @@ contree = [
     "contree-sdk>=0.2.0",
 ]
 
+mcp = [
+    "httpx>=0.27",
+]
+
+k8s = [
+    "pyyaml",
+]
+
 [project.urls]
 Documentation = "https://mini-swe-agent.com/latest/"
 Repository = "https://github.com/SWE-agent/mini-swe-agent"
@@ -100,7 +109,7 @@ version = {attr = "minisweagent.__version__"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["minisweagent*"]
+include = ["minisweagent*", "mini_agent*"]
 
 [tool.setuptools.package-data]
 minisweagent = ["config/**/*"]
