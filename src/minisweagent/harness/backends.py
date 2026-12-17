@@ -457,21 +457,24 @@ class ModalBackend:
         import modal
 
         spec = self.build_sandbox_spec()
-        app = modal.App.lookup(spec["app_name"], create_if_missing=True)
-        image = modal.Image.from_registry(spec["image"])
-        sandbox_kwargs: dict[str, Any] = {
-            "app": app,
-            "image": image,
-            "workdir": spec["workdir"],
-            "timeout": spec["timeout"],
-            "block_network": spec["block_network"],
-            "env": spec["env"],
-        }
-        if spec["cpu"] is not None:
-            sandbox_kwargs["cpu"] = spec["cpu"]
-        if spec["memory"] is not None:
-            sandbox_kwargs["memory"] = spec["memory"]
-        self._sandbox = modal.Sandbox.create(**sandbox_kwargs)
+        try:
+            app = modal.App.lookup(spec["app_name"], create_if_missing=True)
+            image = modal.Image.from_registry(spec["image"])
+            sandbox_kwargs: dict[str, Any] = {
+                "app": app,
+                "image": image,
+                "workdir": spec["workdir"],
+                "timeout": spec["timeout"],
+                "block_network": spec["block_network"],
+                "env": spec["env"],
+            }
+            if spec["cpu"] is not None:
+                sandbox_kwargs["cpu"] = spec["cpu"]
+            if spec["memory"] is not None:
+                sandbox_kwargs["memory"] = spec["memory"]
+            self._sandbox = modal.Sandbox.create(**sandbox_kwargs)
+        except Exception as exc:
+            raise BackendUnavailableError(f"Modal sandbox unavailable: {exc}") from exc
 
     def execute(self, action: dict[str, Any], cwd: str = "", *, timeout: int | None = None) -> dict[str, Any]:
         if self._sandbox is None:

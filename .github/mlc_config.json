@@ -7,6 +7,9 @@
       "pattern": "https://platform.openai.com/docs/.*"
     },
     {
+      "pattern": "https://www.swebench.com/SWE-bench/blog/.*"
+    },
+    {
       "pattern": ".*localhost.*"
     },
     {

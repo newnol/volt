@@ -153,3 +153,14 @@ Example extensions included in [`examples/extensions/`](https://github.com/newno
 - [`protected_paths.py`](https://github.com/newnol/volt/blob/main/examples/extensions/protected_paths.py) — Blocks reads/writes targeting protected benchmark/secret paths.
 - [`git_checkpoint.py`](https://github.com/newnol/volt/blob/main/examples/extensions/git_checkpoint.py) — Records session checkpoints on task/tool events.
 - [`cost_telemetry.py`](https://github.com/newnol/volt/blob/main/examples/extensions/cost_telemetry.py) — Observes model requests/responses and task metrics.
+
+## Official Extension Ecosystem (`volt-extensions`)
+
+Install curated Pi-inspired extensions (including `subagents` for isolated `scout`/`reviewer`/`worker` delegation, `plan-guard` for read-only planning, and production safety/telemetry extensions) from [`newnol/volt-extensions`](https://github.com/newnol/volt-extensions):
+
+```bash
+pip install "git+https://github.com/newnol/volt-extensions.git"
+volt ext list
+```
+
+See [ADR 0007](./adr/0007-subagents-as-extension.md) for why sub-agent delegation lives in `volt-extensions` rather than inside `HarnessAgent`.

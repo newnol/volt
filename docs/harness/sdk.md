@@ -56,9 +56,12 @@ create_session(
     extension_configs: dict[str, dict[str, Any]] | None = None,
     skills_dirs: list[Path] | None = None,
     tools: list[ToolSpec] | None = None,
+    allowed_tools: list[str] | set[str] | None = None,
     mcp_servers: list[MCPServerConfig | dict[str, Any]] | None = None,
     sessions_dir: Path | None = None,
     resume_session: str | Path | None = None,
+    parent_session_id: str | None = None,
+    parent_cancel_token: CancelToken | None = None,
     approve_project: bool | None = None,
     bash_only: bool | None = None,
     headless: bool | None = None,
@@ -70,6 +73,8 @@ create_session(
 ```
 
 - `extensions`: Accepts paths on disk or inline `(ExtensionManifest, activate_fn)` tuples.
+- `allowed_tools`: Optional whitelist restricting tools registered in `ToolRegistry` (used cleanly by extensions like `subagents` to isolate read-only roles).
+- `parent_session_id` / `parent_cancel_token`: Links a child session header and one-way `CancelToken.create_child()` cancellation without coupling core to orchestration logic.
 - `approve_project`: Set `True` to allow project-local `.volt/` resources in trusted directories, `False` to block them, or `None` to apply the profile default via `ProjectTrustManager`.
 - `backend`: String spec (`"sandboxed_local"`, `"docker_hardened"`, `"modal"`, `"kubernetes"`, `"ci_runner"`, or upstream names like `"local"`, `"docker"`) or an already-instantiated backend object.
 - `model`: Model ID string, upstream `Model` instance, or `HarnessModel`.

@@ -107,3 +107,53 @@ def test_sdk_custom_tools_and_inline_extensions(tmp_path: Path):
         assert res["exit_status"] == "Submitted"
         assert "init" in seen
         assert any("PONG:42" in str(m.get("content", "")) for m in session.agent.messages)
+
+
+def test_sdk_child_session_primitives_cancel_parenting_and_tool_filter(tmp_path: Path):
+    parent = create_session(
+        profile="developer",
+        cwd=tmp_path,
+        user_config_dir=tmp_path / "cfg",
+        sessions_dir=tmp_path / "sessions",
+        model=DeterministicToolcallModel(outputs=[]),
+    )
+    assert parent.session_manager is not None
+    child = create_session(
+        profile="developer",
+        cwd=tmp_path,
+        user_config_dir=tmp_path / "cfg",
+        sessions_dir=tmp_path / "sessions",
+        parent_session_id=parent.session_manager.header.id,
+        parent_cancel_token=parent.cancel_token,
+        allowed_tools=["read_file", "search_code"],
+        model=DeterministicToolcallModel(outputs=[]),
+    )
+    assert child.session_manager is not None
+    assert child.session_manager.header.parent_session == parent.session_manager.header.id
+    assert child.tool_registry is not None
+    assert {t.name for t in child.tool_registry.list_tools()} == {"read_file", "search_code"}
+
+    # Cancelling child does NOT cancel parent
+    child.cancel_token.cancel("child only")
+    assert child.cancel_token.is_cancelled is True
+    assert parent.cancel_token.is_cancelled is False
+
+    # Cancelling parent DOES propagate to child
+    child_two = create_session(
+        profile="developer",
+        cwd=tmp_path,
+        user_config_dir=tmp_path / "cfg",
+        sessions_dir=tmp_path / "sessions",
+        parent_cancel_token=parent.cancel_token,
+        model=DeterministicToolcallModel(outputs=[]),
+    )
+    parent.cancel_token.cancel("parent aborted")
+    assert child_two.cancel_token.is_cancelled is True
+
+    # New child created from an already-cancelled parent starts cancelled
+    child_three = parent.cancel_token.create_child()
+    assert child_three.is_cancelled is True
+
+    child_two.close()
+    child.close()
+    parent.close()

@@ -14,6 +14,7 @@
   - [ADR 0004: JSONL Tree Sessions and Secret Redaction](./adr/0004-jsonl-tree-sessions-and-secret-redaction.md)
   - [ADR 0005: Optional MCP and Untrusted Output Framing](./adr/0005-optional-mcp-and-untrusted-output-framing.md)
   - [ADR 0006: Empirical Ablation and Model Conformity](./adr/0006-empirical-ablation-and-model-conformity.md)
+  - [ADR 0007: Sub-Agents as an Opt-In Extension](./adr/0007-subagents-as-extension.md)
 
 ## User & Developer Guides
 

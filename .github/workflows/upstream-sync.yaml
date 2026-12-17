@@ -1,0 +1,73 @@
+name: Upstream Sync Check
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install uv and dependencies
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/uv" pip install --python ${Python_ROOT_DIR} -e '.[dev,mcp,k8s]'
+
+      - name: Check upstream SWE-agent/mini-swe-agent
+        id: upstream
+        run: |
+          python scripts/sync_upstream.py --json > upstream_report.json
+          cat upstream_report.json
+          BEHIND=$(python -c "import json; print(json.load(open('upstream_report.json'))['commits_behind'])")
+          echo "behind=${BEHIND}" >> "$GITHUB_OUTPUT"
+
+      - name: Dry-run merge & regression verification when upstream has new commits
+        if: steps.upstream.outputs.behind != '0'
+        id: dryrun
+        continue-on-error: true
+        run: |
+          git config user.name "volt-bot"
+          git config user.email "volt-bot@users.noreply.github.com"
+          git merge --no-commit --no-ff upstream/main
+          MSWEA_SILENT_STARTUP=1 MSWEA_CONFIGURED=true pytest tests/harness tests/agents tests/config tests/models tests/utils -q
+          volt bench verify-baseline --attempts 2 --json > /dev/null
+          git merge --abort || true
+
+      - name: Report upstream status on GitHub Issues
+        if: steps.upstream.outputs.behind != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create upstream-sync --color F59E0B --description "Automated upstream sync tracking" --force || true
+          python - <<'PY' > issue_body.md
+          import json
+          r = json.loads(open("upstream_report.json").read())
+          dry_outcome = "${{ steps.dryrun.outcome }}"
+          lines = [
+              f"Upstream `SWE-agent/mini-swe-agent` has **{r['commits_behind']}** new commit(s) ahead of merge-base `{r['merge_base'][:8]}`.",
+              "",
+              f"- Dry-run merge & test status: **{dry_outcome}**",
+              f"- Touchpoint overlaps: {', '.join(r['volt_touchpoint_overlaps']) or 'None'}",
+              "",
+              "### Pending Commits",
+              *[f"- `{c}`" for c in r["pending_commits"][:30]],
+              "",
+              "Run locally: `python scripts/sync_upstream.py` then `git merge upstream/main`.",
+          ]
+          print("\n".join(lines))
+          PY
+          gh issue create --title "Upstream sync available (${{ steps.upstream.outputs.behind }} commit(s))" --body-file issue_body.md --label upstream-sync

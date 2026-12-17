@@ -101,6 +101,15 @@ with create_session(profile="developer", cwd=".") as session:
     trajectory = session.export_trajectory(output_format="mini-swe-agent-1.1", redact=True)
 ```
 
+## Official Extension Ecosystem (`volt-extensions`)
+
+In keeping with Pi's minimalist philosophy (*minimal core, everything extensible*), capabilities such as sub-agent delegation (`subagents` with read-only `scout`, `reviewer`, and bounded `worker` roles) and read-only planning gates (`plan-guard`) ship in the companion repository [`newnol/volt-extensions`](https://github.com/newnol/volt-extensions) rather than bloating the agent core ([ADR 0007](docs/harness/adr/0007-subagents-as-extension.md)):
+
+```bash
+pip install "git+https://github.com/newnol/volt-extensions.git"
+volt ext list
+```
+
 ## Documentation
 
 Start at [docs/harness/index.md](docs/harness/index.md):
@@ -110,7 +119,7 @@ Start at [docs/harness/index.md](docs/harness/index.md):
 - [Extension Development Guide](docs/harness/extensions.md) & [Starter Template](examples/extension_template/)
 - [Python SDK Reference](docs/harness/sdk.md) & [Execution Environments Guide](docs/harness/environments.md)
 - [Security Model](docs/harness/security.md), [Benchmark Methodology](docs/harness/benchmarking.md), & [Reproducibility Guide](docs/harness/reproducibility.md)
-- [Contributing Guide](docs/harness/contributing.md), [Upstream Sync Strategy](docs/harness/upstream-sync.md), & [ADRs 0001–0006](docs/harness/adr/)
+- [Contributing Guide](docs/harness/contributing.md), [Upstream Sync Strategy](docs/harness/upstream-sync.md), & [ADRs 0001–0007](docs/harness/adr/)
 
 ## Attribution & License
 

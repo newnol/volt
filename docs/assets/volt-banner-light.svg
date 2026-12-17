@@ -46,7 +46,7 @@
   <!-- Tagline and capability strip -->
   <text x="340" y="232" fill="#0F172A" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="3">RESEARCH-FIRST EXTENSIBLE AGENT HARNESS</text>
   <rect x="340" y="256" width="8" height="8" rx="2" fill="#D97706"/>
-  <text x="358" y="265" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" letter-spacing="1.4">MINIMAL CORE · TYPED HOOKS · LAZY SKILLS · EMPIRICAL ABLATION</text>
+  <text x="358" y="265" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" letter-spacing="0.8">TYPED HOOKS · LAZY SKILLS · TREE SESSIONS · ABLATION</text>
 
   <!-- Right oscilloscope calibration trace -->
   <g>
@@ -58,6 +58,6 @@
     <circle cx="1092" cy="178" r="4" fill="#D97706"/>
     <circle cx="1202" cy="208" r="4" fill="#0284C7"/>
     <text x="982" y="96" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" letter-spacing="1">ΔV POTENTIAL TRACE</text>
-    <text x="982" y="254" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">PROFILES: MIN | DEV | RES | CI</text>
+    <text x="1092" y="254" text-anchor="middle" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">PROFILES: MIN · DEV · RES · CI</text>
   </g>
 </svg>

@@ -215,9 +215,12 @@ def create_session(
     extension_configs: dict[str, dict[str, Any]] | None = None,
     skills_dirs: list[Path] | None = None,
     tools: list[ToolSpec] | None = None,
+    allowed_tools: list[str] | set[str] | None = None,
     mcp_servers: list[MCPServerConfig | dict[str, Any]] | None = None,
     sessions_dir: Path | None = None,
     resume_session: str | Path | None = None,
+    parent_session_id: str | None = None,
+    parent_cancel_token: CancelToken | None = None,
     approve_project: bool | None = None,
     bash_only: bool | None = None,
     headless: bool | None = None,
@@ -337,6 +340,12 @@ def create_session(
 
         ext_runtime.activate_all()
 
+    if allowed_tools is not None and tool_registry is not None:
+        allowed = set(allowed_tools)
+        for existing in list(tool_registry.list_tools()):
+            if existing.name not in allowed:
+                tool_registry.unregister(existing.name)
+
     context_pipeline: ContextPipeline | None = None
     if active_profile.enable_context_pipeline:
         providers: list[Any] = [RepoContextProvider(resolved_cwd)]
@@ -357,6 +366,7 @@ def create_session(
                 s_dir,
                 cwd=resolved_cwd,
                 profile=active_profile.name,
+                parent_session=parent_session_id,
                 config_snapshot={
                     "profile": active_profile.model_dump(mode="json"),
                     "model_config": model_config or {},
@@ -394,7 +404,7 @@ def create_session(
     valid_fields = set(HarnessAgentConfig.model_fields)
     filtered_agent_cfg = {k: v for k, v in agent_cfg.items() if k in valid_fields}
 
-    cancel_token = CancelToken()
+    cancel_token = parent_cancel_token.create_child() if parent_cancel_token is not None else CancelToken()
     agent = HarnessAgent(
         model=resolved_model,
         env=resolved_backend,

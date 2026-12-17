@@ -80,6 +80,7 @@ nav:
       - "0004: Tree Sessions & Redaction": harness/adr/0004-jsonl-tree-sessions-and-secret-redaction.md
       - "0005: Optional MCP & Framing": harness/adr/0005-optional-mcp-and-untrusted-output-framing.md
       - "0006: Empirical Ablation": harness/adr/0006-empirical-ablation-and-model-conformity.md
+      - "0007: Sub-Agents as Extension": harness/adr/0007-subagents-as-extension.md
   - Upstream mini-swe-agent:
     - "Quick start": quickstart.md
     - "Command line usage":

@@ -149,7 +149,7 @@ def test_modal_and_ci_runner_and_factory(monkeypatch, tmp_path: Path):
     assert spec["block_network"] is True
     assert spec["cpu"] == 2.0
     assert spec["memory"] == 2048
-    with pytest.raises(BackendUnavailableError, match="Modal SDK"):
+    with pytest.raises(BackendUnavailableError, match="Modal"):
         modal_be.execute({"command": "echo hi"})
 
     monkeypatch.setenv("GITHUB_ACTIONS", "true")

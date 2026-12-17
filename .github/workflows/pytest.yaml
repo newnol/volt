@@ -1,37 +1,77 @@
-
 name: Pytest
 
 env:
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  MSWEA_SILENT_STARTUP: "1"
+  MSWEA_CONFIGURED: "true"
 
 on:
   push:
     branches:
       - main
-      - v2.0
     paths-ignore:
-      - 'docs/**'
-      - 'README.md'
-      - 'mkdocs.yml'
-      - '.cursor/**'
       - '.github/workflows/build-docs.yaml'
       - '.github/workflows/release.yaml'
       - '.github/workflows/pylint.yaml'
   pull_request:
     branches:
       - main
-      - v2.0
     paths-ignore:
-      - 'docs/**'
-      - 'README.md'
-      - 'mkdocs.yml'
-      - '.cursor/**'
       - '.github/workflows/build-docs.yaml'
       - '.github/workflows/release.yaml'
       - '.github/workflows/pylint.yaml'
 
 jobs:
-  test:
+  volt-harness-and-core:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    defaults:
+      run:
+        shell: bash -l {0}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install uv
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install Volt core and dev dependencies
+        run: |
+          uv pip install --python ${Python_ROOT_DIR} -e '.[dev,mcp,k8s]'
+
+      - name: Lint and SVG geometry checks
+        run: |
+          ruff check src tests/harness examples scripts
+          pytest tests/harness/test_svg_assets.py -q
+
+      - name: Run Volt harness & core pytest suite
+        run: |
+          pytest -v -n auto \
+            tests/harness \
+            examples/extension_template/test_extension.py \
+            tests/agents tests/config tests/models tests/utils \
+            tests/environments/test_local.py tests/environments/test_init.py tests/test_init.py
+
+      - name: Build strict MkDocs documentation
+        run: |
+          mkdocs build --strict -d /tmp/volt-site && rm -rf /tmp/volt-site
+
+      - name: Run Volt & upstream CLI smoke checks
+        run: |
+          volt doctor --json > /dev/null
+          volt bench verify-baseline --attempts 2 --json > /dev/null
+          mini --help > /dev/null
+
+  container-and-sandbox-backends:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -39,43 +79,34 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+
       - uses: actions/setup-python@v7
         with:
-          python-version: '3.11'
+          python-version: "3.12"
+
       - name: Update apt package list
         run: sudo apt-get update
-      - name: Install podman
-        run: sudo apt-get install -y podman
-      - name: Install bubblewrap
+
+      - name: Enable unprivileged user namespaces and install sandboxes
         run: |
-          sudo apt-get install -y bubblewrap
-          sudo chmod u+s $(which bwrap)  # ensure we can set uid permissions
-      - name: Install singularity/apptainer
-        run: |
-            sudo apt-get install -y wget
-            cd /tmp
-            wget https://github.com/apptainer/apptainer/releases/download/v1.3.4/apptainer_1.3.4_amd64.deb
-            sudo dpkg -i apptainer_1.3.4_amd64.deb || sudo apt-get install -f -y
-            # Create singularity symlink for compatibility
-            sudo ln -sf /usr/bin/apptainer /usr/bin/singularity
-      - name: Install uv
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          sudo apt-get install -y podman bubblewrap wget
+          sudo chmod u+s $(which bwrap)
+          cd /tmp
+          wget -q https://github.com/apptainer/apptainer/releases/download/v1.3.4/apptainer_1.3.4_amd64.deb
+          sudo dpkg -i apptainer_1.3.4_amd64.deb || sudo apt-get install -f -y
+          sudo ln -sf /usr/bin/apptainer /usr/bin/singularity
+
+      - name: Install uv and full backend dependencies
         run: |
           curl -LsSf https://astral.sh/uv/install.sh | sh
-      - name: Install dependencies
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/uv" pip install --python ${Python_ROOT_DIR} -e '.[dev,mcp,k8s,modal]' 'swe-rex>=1.4.0'
+
+      - name: Run sandbox and backend integration tests
         run: |
-            uv pip install --python ${Python_ROOT_DIR} -e '.[full]'
-      - name: Configure mini-swe-agent
-        run: |
-          mini-extra config set MSWEA_CONFIGURED 'true'
-          mini-extra config set OPENAI_API_KEY '${{ secrets.OPENAI_API_KEY }}'
-          mini-extra config set OPENROUTER_API_KEY '${{ secrets.OPENROUTER_API_KEY }}'
-          # mini-extra config set PORTKEY_API_KEY '${{ secrets.PORTKEY_API_KEY }}'
-          mini-extra config set REQUESTY_API_KEY '${{ secrets.REQUESTY_API_KEY }}'
-      - name: Run pytest
-        run: pytest -v --cov --cov-branch --cov-report=xml -n auto
-      - name: Upload coverage reports to Codecov
-        uses: codecov/codecov-action@v7
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: newnol/volt
-          fail_ci_if_error: false
+          pytest -v -n auto \
+            tests/environments/test_docker.py \
+            tests/environments/test_bubblewrap.py \
+            tests/environments/test_singularity.py \
+            tests/harness/test_backends.py

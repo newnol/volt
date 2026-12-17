@@ -28,17 +28,32 @@ class CancelledExecution(InterruptAgentFlow):
 
 
 class CancelToken:
-    """Thread-safe cooperative cancellation token."""
+    """Thread-safe cooperative cancellation token with one-way parent-to-child propagation."""
 
     def __init__(self) -> None:
         self._event = threading.Event()
         self._lock = threading.Lock()
         self._reason = ""
+        self._children: list[CancelToken] = []
 
     def cancel(self, reason: str = "Cancelled by caller") -> None:
         with self._lock:
             self._reason = reason
             self._event.set()
+            children = list(self._children)
+        for child in children:
+            child.cancel(reason)
+
+    def create_child(self) -> CancelToken:
+        """Create a child CancelToken linked to parent cancellation (one-way)."""
+        child = CancelToken()
+        with self._lock:
+            cancelled = self._event.is_set()
+            reason = self._reason
+            self._children.append(child)
+        if cancelled:
+            child.cancel(reason or "Parent cancelled")
+        return child
 
     @property
     def is_cancelled(self) -> bool:
