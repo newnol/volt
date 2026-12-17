@@ -53,6 +53,10 @@
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
+         <loc>https://newnol.github.io/volt/latest/harness/adapters/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
          <loc>https://newnol.github.io/volt/latest/harness/architecture/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
@@ -130,6 +134,10 @@
     </url>
     <url>
          <loc>https://newnol.github.io/volt/latest/harness/adr/0007-subagents-as-extension/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
+         <loc>https://newnol.github.io/volt/latest/harness/adr/0008-universal-adapter-protocol/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
