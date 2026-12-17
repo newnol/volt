@@ -646,7 +646,12 @@ class AdapterRegistry:
         for ep in importlib.metadata.entry_points(group=group):
             try:
                 loaded = ep.load()
-                instance = loaded() if callable(loaded) and not isinstance(loaded, (EcosystemAdapter, ToolAdapter)) else loaded
+                instance = (
+                    loaded()
+                    if isinstance(loaded, type)
+                    or (callable(loaded) and not isinstance(loaded, (EcosystemAdapter, ToolAdapter)))
+                    else loaded
+                )
                 matched = False
                 if isinstance(instance, EcosystemAdapter):
                     self.register_ecosystem_adapter(instance)

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -295,6 +296,39 @@ def test_custom_adapter_registration_and_cli_commands(tmp_path: Path) -> None:
     (card_dir / "agent.json").write_text(json.dumps({"name": "Remote Reviewer", "description": "Reviews PRs"}), encoding="utf-8")
     assert reg.convert(card_dir).skills[0].name == "remote-reviewer"
     assert reg.adapt_tool(("tuple_echo", lambda v: f"echo:{v}")).name == "tuple_echo"
+
+    # Verify entry-point discovery instantiates uninstantiated adapter classes cleanly.
+    ep_site = tmp_path / "ep_site"
+    (ep_site / "fake_ep_pkg.dist-info").mkdir(parents=True)
+    (ep_site / "fake_ep_mod.py").write_text(
+        "from pathlib import Path\n"
+        "from minisweagent.harness.adapters import AdaptedSkill, VoltBundle\n"
+        "class EpAdapter:\n"
+        "    name = 'ep-demo'\n"
+        "    description = 'EP demo'\n"
+        "    priority = 10\n"
+        "    def detect(self, source: Path) -> bool:\n"
+        "        return (source / 'ep.marker').is_file()\n"
+        "    def convert(self, source: Path) -> VoltBundle:\n"
+        "        return VoltBundle(source_format=self.name, source_path=str(source), skills=[AdaptedSkill(name='ep-ok', description='ok', instructions='ok')])\n",
+        encoding="utf-8",
+    )
+    (ep_site / "fake_ep_pkg.dist-info" / "METADATA").write_text("Name: fake-ep-pkg\nVersion: 0.1.0\n", encoding="utf-8")
+    (ep_site / "fake_ep_pkg.dist-info" / "entry_points.txt").write_text(
+        "[volt.adapters]\nep-demo = fake_ep_mod:EpAdapter\n", encoding="utf-8"
+    )
+    marker_src = tmp_path / "ep_marker_src"
+    marker_src.mkdir()
+    (marker_src / "ep.marker").write_text("1", encoding="utf-8")
+    sys.path.insert(0, str(ep_site))
+    try:
+        ep_reg = AdapterRegistry()
+        ep_diags = ep_reg.discover_entry_points()
+        assert not ep_diags
+        assert ep_reg.convert(marker_src).skills[0].name == "ep-ok"
+    finally:
+        sys.path.remove(str(ep_site))
+        sys.modules.pop("fake_ep_mod", None)
 
     skill_src = tmp_path / "cli_skill"
     skill_src.mkdir()
