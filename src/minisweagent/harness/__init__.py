@@ -40,6 +40,7 @@ from minisweagent.harness.extensions import (
 )
 from minisweagent.harness.hooks import HookBus, HookContext, HookType, ToolDecision
 from minisweagent.harness.models import HarnessModel, HarnessModelConfig, ModelCapabilities
+from minisweagent.harness.profiles import BUILTIN_PROFILES, ProfileConfig, ProfileName, get_profile
 from minisweagent.harness.security import ProjectTrustManager, SecretRedactor, TrustDecision
 from minisweagent.harness.sessions import SessionEntry, SessionHeader, SessionManager, SessionSummary
 from minisweagent.harness.skills import ActivatedSkill, Skill, SkillDiagnostic, SkillManager, SkillMetadata
@@ -55,6 +56,7 @@ from minisweagent.harness.types import (
 
 __all__ = [
     "ActivatedSkill",
+    "BUILTIN_PROFILES",
     "BackendSecurityConfig",
     "BackendUnavailableError",
     "CIRunnerBackend",
@@ -90,6 +92,8 @@ __all__ = [
     "NetworkPolicy",
     "Permission",
     "PermissionDeniedError",
+    "ProfileConfig",
+    "ProfileName",
     "ProjectTrustManager",
     "PromptTemplateRegistry",
     "RepoContextProvider",
@@ -115,6 +119,7 @@ __all__ = [
     "TrustDecision",
     "build_sanitized_env",
     "get_backend",
+    "get_profile",
     "register_builtin_tools",
     "tool",
 ]
