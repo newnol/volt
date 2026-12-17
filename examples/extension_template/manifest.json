@@ -2,7 +2,7 @@
   "name": "starter-extension",
   "version": "0.1.0",
   "api_version": ">=1.0.0,<2.0.0",
-  "description": "Starter mini-agent extension template with custom tool and lifecycle observer.",
+  "description": "Starter Volt extension template with custom tool and lifecycle observer.",
   "entrypoint": "__init__.py:activate",
   "permissions": [
     "hooks:read",

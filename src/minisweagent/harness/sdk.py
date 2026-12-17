@@ -317,7 +317,7 @@ def create_session(
         explicit_paths = [item for item in (extensions or []) if isinstance(item, Path)]
         ext_runtime.discover(
             user_dir=cfg_dir / "extensions" if active_profile.enable_extensions else None,
-            project_dir=resolved_cwd / ".mini-agent" / "extensions" if active_profile.enable_extensions else None,
+            project_dir=resolved_cwd / ".volt" / "extensions" if active_profile.enable_extensions else None,
             project_trusted=trust_decision.trusted,
             explicit_paths=explicit_paths,
         )
@@ -330,7 +330,7 @@ def create_session(
                 tool_registry=tool_registry,
                 servers=mcp_servers,
                 user_mcp_file=cfg_dir / "mcp.json" if active_profile.enable_mcp else None,
-                project_mcp_file=resolved_cwd / ".mini-agent" / "mcp.json" if active_profile.enable_mcp else None,
+                project_mcp_file=resolved_cwd / ".volt" / "mcp.json" if active_profile.enable_mcp else None,
                 project_trusted=trust_decision.trusted,
             )
             ext_runtime.register_inline(manifest, factory)

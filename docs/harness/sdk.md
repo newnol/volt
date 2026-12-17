@@ -1,11 +1,11 @@
 # Python SDK Reference
 
-The top-level `mini_agent` package (`src/mini_agent/__init__.py`) re-exports the high-level session API and all harness building blocks.
+The top-level `volt` package (`src/volt/__init__.py`) re-exports the high-level session API and all harness building blocks.
 
 ## Quickstart (`create_session` & `run_task`)
 
 ```python
-from mini_agent import create_session, run_task
+from volt import create_session, run_task
 
 # One-shot task run (creates, runs, and closes a session)
 result = run_task(
@@ -22,7 +22,7 @@ print(result["exit_status"], result["submission"])
 Using `HarnessSession` as a context manager for multi-turn workflows, event subscription, checkpoints, forks, and redacted trajectory exports:
 
 ```python
-from mini_agent import HookType, create_session
+from volt import HookType, create_session
 
 with create_session(profile="developer", cwd=".") as session:
     session.subscribe(
@@ -40,7 +40,7 @@ with create_session(profile="developer", cwd=".") as session:
 
 ## `create_session(...)` Signature
 
-Defined in [`src/minisweagent/harness/sdk.py`](../../src/minisweagent/harness/sdk.py):
+Defined in [`src/minisweagent/harness/sdk.py`](https://github.com/newnol/volt/blob/main/src/minisweagent/harness/sdk.py):
 
 ```python
 create_session(
@@ -70,7 +70,7 @@ create_session(
 ```
 
 - `extensions`: Accepts paths on disk or inline `(ExtensionManifest, activate_fn)` tuples.
-- `approve_project`: Set `True` to allow project-local `.mini-agent/` resources in trusted directories, `False` to block them, or `None` to apply the profile default via `ProjectTrustManager`.
+- `approve_project`: Set `True` to allow project-local `.volt/` resources in trusted directories, `False` to block them, or `None` to apply the profile default via `ProjectTrustManager`.
 - `backend`: String spec (`"sandboxed_local"`, `"docker_hardened"`, `"modal"`, `"kubernetes"`, `"ci_runner"`, or upstream names like `"local"`, `"docker"`) or an already-instantiated backend object.
 - `model`: Model ID string, upstream `Model` instance, or `HarnessModel`.
 
@@ -85,7 +85,7 @@ create_session(
 - `export_trajectory(output_format="mini-swe-agent-1.1", *, redact=True)`: Exports `"mini-swe-agent-1.1"` or `"atif"` format, applying `SecretRedactor` when `redact=True`.
 - `close()`: Emits `HookType.SESSION_SHUTDOWN`, shuts down `ExtensionRuntime`, closes `MCPManager` clients, and invokes `backend.cleanup()`.
 
-## Direct Composition Primitives (`mini_agent.__all__`)
+## Direct Composition Primitives (`volt.__all__`)
 
 For custom harnesses or benchmark runners, compose components directly:
 

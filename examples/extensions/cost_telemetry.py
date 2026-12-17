@@ -23,7 +23,7 @@ MANIFEST = ExtensionManifest(
     load_priority=90,
 )
 
-logger = logging.getLogger("mini_agent.examples.cost_telemetry")
+logger = logging.getLogger("volt.examples.cost_telemetry")
 
 
 def activate(api: ExtensionAPI) -> None:

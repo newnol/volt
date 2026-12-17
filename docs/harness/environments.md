@@ -2,7 +2,7 @@
 
 Execution backends implement the upstream `minisweagent.Environment` protocol plus lifecycle/health helpers (`cleanup()`, `healthcheck()`, `backend_metadata()`, `serialize()`).
 
-Defined in [`src/minisweagent/harness/backends.py`](../../src/minisweagent/harness/backends.py).
+Defined in [`src/minisweagent/harness/backends.py`](https://github.com/newnol/volt/blob/main/src/minisweagent/harness/backends.py).
 
 ## Shared Security & Resource Controls (`BackendSecurityConfig`)
 
@@ -41,7 +41,7 @@ When `scrub=True` (default), `build_sanitized_env`:
 | :--- | :--- | :--- |
 | `sandboxed_local` | `SandboxedLocalBackend` | Scrubbed process environment (`build_sanitized_env`), POSIX process-group timeout kills (`os.killpg`), `filesystem_root` boundary enforcement, optional `isolate_in_scratch=True` tempdir. |
 | `docker_hardened` | `DockerBackend` | Launches detached container with `--cap-drop=ALL`, `--security-opt=no-new-privileges`, `--pids-limit`, non-root `--user 65534:65534`, optional `--network=none` and `--read-only --tmpfs /tmp:rw,noexec,nosuid`. |
-| `modal` | `ModalBackend` | Creates `modal.Sandbox` (requires `mini-swe-agent[modal]`) with explicit `cpu`, `memory`, `timeout`, `block_network=(network_policy == NetworkPolicy.NONE)`, and non-interactive scrubbed `env`. |
+| `modal` | `ModalBackend` | Creates `modal.Sandbox` (requires `volt[modal]`) with explicit `cpu`, `memory`, `timeout`, `block_network=(network_policy == NetworkPolicy.NONE)`, and non-interactive scrubbed `env`. |
 | `kubernetes` | `KubernetesBackend` | Builds `v1/Pod` manifest (`runAsNonRoot: True`, `allowPrivilegeEscalation: False`, `capabilities.drop=["ALL"]`, `automountServiceAccountToken: False`, `seccompProfile: RuntimeDefault`) and matching `networking.k8s.io/v1/NetworkPolicy` egress rules via `kubectl`. |
 | `ci_runner` | `CIRunnerBackend` | Subclasses `SandboxedLocalBackend` for headless CI environments (`github_actions`, `gitlab_ci`, `buildkite`, `circleci`, `generic_ci`, `local_ci_emulation`), pinning `filesystem_root` and scrubbing host/CI tokens. |
 
@@ -50,14 +50,14 @@ When `scrub=True` (default), `build_sanitized_env`:
 CLI:
 
 ```bash
-mini-agent run --backend sandboxed_local -t "Run pytest"
-mini-agent run --profile ci --backend ci_runner --headless -t "Validate patch"
+volt run --backend sandboxed_local -t "Run pytest"
+volt run --profile ci --backend ci_runner --headless -t "Validate patch"
 ```
 
 SDK:
 
 ```python
-from mini_agent import NetworkPolicy, create_session
+from volt import NetworkPolicy, create_session
 
 session = create_session(
     backend="docker_hardened",

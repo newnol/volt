@@ -6,7 +6,7 @@
 
 ### 1. Hidden-Verifier Isolation (`BenchmarkTask`)
 
-Defined in [`src/minisweagent/harness/research/benchmarks.py`](../../src/minisweagent/harness/research/benchmarks.py):
+Defined in [`src/minisweagent/harness/research/benchmarks.py`](https://github.com/newnol/volt/blob/main/src/minisweagent/harness/research/benchmarks.py):
 
 - `BenchmarkTask.materialize_workspace(workspace)` copies **only** `setup_files` into an ephemeral temporary trial workspace.
 - `hidden_verifier_script` and `hidden_verifier_fn` are never materialized inside the trial workspace while the agent runs.
@@ -26,18 +26,18 @@ After every trial finishes, `TrajectoryIntegrityScanner` (`src/minisweagent/harn
 CLI standalone audit:
 
 ```bash
-mini-agent bench scan trajectory.traj.json --protected-path tests/ --json
+volt bench scan trajectory.traj.json --protected-path tests/ --json
 ```
 
 ### 3. Benchmark Adapters
 
-- **`LocalVerificationSuite`**: Built-in 3-task offline Python bug-fix suite (`default_tasks()`, including `fix-math-clamp` and companion deterministic tasks) used by `mini-agent bench verify-baseline` and automated CI tests.
+- **`LocalVerificationSuite`**: Built-in 3-task offline Python bug-fix suite (`default_tasks()`, including `fix-math-clamp` and companion deterministic tasks) used by `volt bench verify-baseline` and automated CI tests.
 - **`SWEBenchConfigAdapter`**: Generates upstream-compatible SWE-bench configs (`build_config(...)` targeting `HarnessAgent` + `HarnessModel` + `docker`) and standard prediction dicts (`to_prediction_record(instance_id, model_name, submission)`).
 - **`TerminalBenchManifestLoader`**: Loads Terminal-Bench / Harbor task directories (`instruction.md`, `task.yaml`, `environment/`), isolating `tests/test.sh` as an external `hidden_verifier_script` and flagging `tests/` in `protected_paths`.
 
 ## Statistical Measurements & Uncertainty Reporting
 
-Implemented in [`src/minisweagent/harness/research/stats.py`](../../src/minisweagent/harness/research/stats.py):
+Implemented in [`src/minisweagent/harness/research/stats.py`](https://github.com/newnol/volt/blob/main/src/minisweagent/harness/research/stats.py):
 
 - **Success Rate & Confidence Interval**: `wilson_ci(successes, total, confidence=0.95)` computes 95% Wilson score intervals (valid at 0% and 100%).
 - **Multi-Attempt Metrics**:
@@ -46,24 +46,24 @@ Implemented in [`src/minisweagent/harness/research/stats.py`](../../src/miniswea
 - **Paired Hypothesis Comparison**: `paired_bootstrap_delta_ci(...)` runs `n_resamples=5000` seeded resamples (`seed=42` default) over per-task score deltas (`treatment - baseline`), reporting `mean_delta`, `[ci_low, ci_high]`, and `p_value_two_sided`.
 - **Per-Trial & Aggregate Telemetry**: `TrialRecord` and `AggregateMetrics` capture `task_success_rate`, `regression_pass_rate`, `mean_input_tokens`, `mean_output_tokens`, `mean_model_calls`, `mean_wall_time_s`, `cost_per_task`, `cost_per_successful_task`, `mean_peak_context_tokens`, `mean_extension_overhead_ms`, `mean_initial_prompt_tokens`, `extension_prompt_token_overhead`, `error_rate`, `timeout_rate`, and `integrity_flag_count`.
 
-## Verified Offline Baseline Report (`exp_f68b6870bd`)
+## Verified Offline Baseline Report (`exp_bba1e78a83`)
 
 Measured using the repository's CLI verification command against [`docs/harness/verified_baseline_report.json`](./verified_baseline_report.json):
 
 ```bash
-mini-agent bench verify-baseline --attempts 3 -o docs/harness/verified_baseline_report.json --json
+volt bench verify-baseline --attempts 3 -o docs/harness/verified_baseline_report.json --json
 ```
 
 > [!NOTE]
 > This verification run executes `LocalVerificationSuite.default_tasks()` (`3` tasks x `3` attempts = `9` trials per variant; `36` total trials) using `DeterministicToolcallModel` (offline synthetic model outputs, no live LLM inference). Live SWE-bench / Terminal-Bench LLM runs were not executed in this offline environment.
 
-Observed aggregate metrics (`exp_f68b6870bd`, `seed=42`):
+Observed aggregate metrics (`exp_bba1e78a83`, `seed=42`):
 
 | Variant | Trials | Success Rate (95% Wilson CI) | `pass@1` | `pass@3` | `pass^3` | Mean Wall Time (s) | Mean Ext Overhead (ms) | Prompt Token Delta | Integrity Flags |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `upstream_default` | 9 | 100.0% `[0.7009, 1.0000]` | 1.0 | 1.0 | 1.0 | 0.0294 | 0.0000 | +0.0 | 0 |
-| `harness_minimal` | 9 | 100.0% `[0.7009, 1.0000]` | 1.0 | 1.0 | 1.0 | 0.0281 | 0.0000 | +0.0 | 0 |
-| `harness_developer` | 9 | 100.0% `[0.7009, 1.0000]` | 1.0 | 1.0 | 1.0 | 0.0302 | 0.0000 | +0.0 | 0 |
-| `harness_developer_ext` | 9 | 100.0% `[0.7009, 1.0000]` | 1.0 | 1.0 | 1.0 | 0.0308 | 0.0132 | +0.0 | 0 |
+| `upstream_default` | 9 | 100.0% `[0.7009, 1.0000]` | 1.0 | 1.0 | 1.0 | 0.0305 | 0.0000 | +0.0 | 0 |
+| `harness_minimal` | 9 | 100.0% `[0.7009, 1.0000]` | 1.0 | 1.0 | 1.0 | 0.0275 | 0.0000 | +0.0 | 0 |
+| `harness_developer` | 9 | 100.0% `[0.7009, 1.0000]` | 1.0 | 1.0 | 1.0 | 0.0303 | 0.0000 | +0.0 | 0 |
+| `harness_developer_ext` | 9 | 100.0% `[0.7009, 1.0000]` | 1.0 | 1.0 | 1.0 | 0.0295 | 0.0148 | +0.0 | 0 |
 
 All paired bootstrap comparisons against `upstream_default` recorded `mean_delta=0.0`, `95% CI=[0.0, 0.0]`, and `p_value_two_sided=1.0` across `n_paired_tasks=3`.

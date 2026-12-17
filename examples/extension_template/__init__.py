@@ -1,4 +1,4 @@
-"""Starter mini-agent extension template."""
+"""Starter Volt extension template."""
 
 from __future__ import annotations
 

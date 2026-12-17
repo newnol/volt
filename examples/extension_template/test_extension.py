@@ -1,4 +1,4 @@
-"""Starter test suite for a custom mini-agent extension."""
+"""Starter test suite for a custom Volt extension."""
 
 from __future__ import annotations
 

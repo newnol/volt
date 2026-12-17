@@ -105,7 +105,7 @@ def is_api_compatible(constraint: str, current: str = HARNESS_API_VERSION) -> bo
 
 
 class ExtensionManifest(BaseModel):
-    """Declarative metadata and security contract for a mini-agent extension."""
+    """Declarative metadata and security contract for a Volt extension."""
 
     name: str
     version: str = "0.1.0"
@@ -339,7 +339,7 @@ class ExtensionRuntime:
                     file_or_mod, attr = entry_spec.split(":", 1)
                     target_file = resolved / file_or_mod
                     if target_file.is_file():
-                        mod = self._load_module_from_file(target_file, f"mini_agent_ext_{manifest.name}")
+                        mod = self._load_module_from_file(target_file, f"volt_ext_{manifest.name}")
                     else:
                         if str(resolved) not in sys.path:
                             sys.path.insert(0, str(resolved))
@@ -349,12 +349,12 @@ class ExtensionRuntime:
                     init_py = resolved / "__init__.py"
                     if not init_py.is_file():
                         raise ExtensionError(f"Missing __init__.py for directory extension '{resolved}'")
-                    mod = self._load_module_from_file(init_py, f"mini_agent_ext_{manifest.name}")
+                    mod = self._load_module_from_file(init_py, f"volt_ext_{manifest.name}")
                     factory = getattr(mod, entry_spec)
                 return self.register_inline(manifest, factory, source=str(resolved), scope=scope)
 
             if resolved.is_file() and resolved.suffix == ".py":
-                mod_name = f"mini_agent_ext_file_{resolved.stem}_{abs(hash(str(resolved)))}"
+                mod_name = f"volt_ext_file_{resolved.stem}_{abs(hash(str(resolved)))}"
                 mod = self._load_module_from_file(resolved, mod_name)
                 raw_manifest = getattr(mod, "MANIFEST", None)
                 if raw_manifest is None:
@@ -440,7 +440,7 @@ class ExtensionRuntime:
                 discovered.append(ext)
 
         if discover_entry_points:
-            for ep in importlib.metadata.entry_points(group="mini_agent.extensions"):
+            for ep in importlib.metadata.entry_points(group="volt.extensions"):
                 try:
                     loaded = ep.load()
                     if isinstance(loaded, tuple) and len(loaded) == 2:

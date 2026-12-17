@@ -1,10 +1,11 @@
-"""Tests for the mini_agent Python SDK (create_session, HarnessSession, run_task)."""
+"""Tests for the volt Python SDK (create_session, HarnessSession, run_task)."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
-from mini_agent import (
+from minisweagent.models.test_models import DeterministicToolcallModel, make_toolcall_output
+from volt import (
     ExtensionManifest,
     HookType,
     Permission,
@@ -12,7 +13,6 @@ from mini_agent import (
     create_session,
     run_task,
 )
-from minisweagent.models.test_models import DeterministicToolcallModel, make_toolcall_output
 
 
 def test_sdk_create_session_minimal_and_developer_with_skills_and_sessions(tmp_path: Path):

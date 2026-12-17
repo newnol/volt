@@ -2,11 +2,11 @@
 
 ## Layered Design
 
-`mini-agent` separates responsibilities into modular, independently testable layers composed around upstream `mini-swe-agent` protocols:
+**Volt** separates responsibilities into modular, independently testable layers composed around upstream `mini-swe-agent` protocols:
 
 ```text
 +-------------------------------------------------------------------------+
-| Developer Interfaces: mini-agent CLI (Typer)  |  Python SDK (mini_agent) |
+| Developer Interfaces: volt CLI (Typer)  |  Python SDK (import volt)      |
 +-------------------------------------------------------------------------+
 | Operating Profiles: minimal | developer | research | ci                 |
 +-------------------------------------------------------------------------+
@@ -41,7 +41,7 @@
 ### From `badlogic/pi-mono`
 - **Adopted**:
   - Unified `ExtensionAPI` factory (`activate(api)`), allowing extensions to register hooks, custom tools, commands, and context providers without modifying core.
-  - Project trust boundary (`ProjectTrustManager`) gating `.mini-agent/` and `.agents/` project executables/configs before loading.
+  - Project trust boundary (`ProjectTrustManager`) gating `.volt/` and `.agents/` project executables/configs before loading.
   - Agent Skills spec (`SKILL.md`) with lazy routing summary + on-demand activation (`activate_skill` / `/skill:<name>`).
   - Append-only JSONL tree session log (`id`/`parent_id`, non-destructive `compaction` and `context_edit` entries, checkpoints, forks).
   - Optional MCP extension with `direct` vs `deferred` (`mcp_tool_search`) tool exposure to control prompt size.
@@ -56,7 +56,7 @@
 
 ## Extensibility Performance Regression Risks & Mitigations
 
-| Regression Risk | Mitigation in `mini-agent` |
+| Regression Risk | Mitigation in `volt` |
 |---|---|
 | Prompt bloat from eager skill/tool/MCP injection | Lazy skill catalog (`name` + `description` only); `deferred` MCP exposure + `mcp_tool_search`; `bash_only=True` mode |
 | KV cache invalidation from dynamic per-turn system prompts | Keep system prompt static by default; inject turn-level context updates via user/context messages or explicit context providers |

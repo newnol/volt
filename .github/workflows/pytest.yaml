@@ -77,4 +77,5 @@ jobs:
         uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-          slug: SWE-agent/mini-swe-agent
+          slug: newnol/volt
+          fail_ci_if_error: false

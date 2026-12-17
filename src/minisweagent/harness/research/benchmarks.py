@@ -54,7 +54,7 @@ class BenchmarkTask(BaseModel):
         if self.hidden_verifier_fn is not None:
             return self.hidden_verifier_fn(workspace)
         if self.hidden_verifier_script is not None:
-            with tempfile.TemporaryDirectory(prefix="mini_agent_verifier_") as verifier_dir:
+            with tempfile.TemporaryDirectory(prefix="volt_verifier_") as verifier_dir:
                 script_path = Path(verifier_dir) / "verify.py"
                 script_path.write_text(self.hidden_verifier_script, encoding="utf-8")
                 env = dict(os.environ)

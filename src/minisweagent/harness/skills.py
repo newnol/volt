@@ -340,11 +340,11 @@ class SkillManager:
     ) -> list[Skill]:
         """Discover skills across user directories, trusted project directories, and explicit dirs."""
         discovered: list[Skill] = []
-        user_base = user_config_dir or (Path.home() / ".config" / "mini-agent")
+        user_base = user_config_dir or (Path.home() / ".config" / "volt")
         for user_dir in (user_base / "skills", Path.home() / ".agents" / "skills"):
             discovered.extend(self.discover_directory(user_dir, scope="user"))
 
-        project_dirs = [cwd / ".mini-agent" / "skills", cwd / ".agents" / "skills"]
+        project_dirs = [cwd / ".volt" / "skills", cwd / ".agents" / "skills"]
         for proj_dir in project_dirs:
             if proj_dir.is_dir():
                 if not project_trusted:

@@ -421,7 +421,7 @@ class SessionManager:
             "schema_version": "ATIF-v1.2",
             "session_id": self.header.id,
             "agent": {
-                "name": "mini-agent",
+                "name": "volt",
                 "version": __version__,
                 "profile": self.header.profile,
                 **(agent_info or {}),

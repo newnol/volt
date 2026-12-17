@@ -1,8 +1,8 @@
 # Extension Development Guide
 
-`mini-agent` provides a Python-native extension system (`minisweagent.harness.extensions`) that lets you add custom tools, lifecycle hooks, context providers, commands, and MCP servers without modifying `HarnessAgent`.
+`volt` provides a Python-native extension system (`minisweagent.harness.extensions`) that lets you add custom tools, lifecycle hooks, context providers, commands, and MCP servers without modifying `HarnessAgent`.
 
-For a ready-to-copy starter, see [`examples/extension_template/`](../../examples/extension_template/) and [`examples/extensions/`](../../examples/extensions/).
+For a ready-to-copy starter, see [`examples/extension_template/`](https://github.com/newnol/volt/tree/main/examples/extension_template/) and [`examples/extensions/`](https://github.com/newnol/volt/tree/main/examples/extensions/).
 
 ## Extension Structure & Discovery
 
@@ -10,15 +10,15 @@ An extension can be:
 
 1. A directory containing a manifest (`manifest.json`, `extension.json`, `extension.yaml`, or `extension.yml`) and Python code referenced by `entrypoint` (for example `"__init__.py:activate"`).
 2. A standalone Python module exporting `MANIFEST: ExtensionManifest` and `activate(api: ExtensionAPI)`.
-3. An installed Python package exposing the `mini_agent.extensions` entry-point group.
+3. An installed Python package exposing the `volt.extensions` entry-point group.
 4. An inline extension registered programmatically via `ExtensionRuntime.register_inline(manifest, factory)` or passed to `create_session(extensions=[...])`.
 
 Discovery locations scanned by `ExtensionRuntime`:
 
-- **User extensions**: `~/.config/mini-agent/extensions/`
-- **Project extensions** *(only when project is trusted)*: `<cwd>/.mini-agent/extensions/`
+- **User extensions**: `~/.config/volt/extensions/`
+- **Project extensions** *(only when project is trusted)*: `<cwd>/.volt/extensions/`
 - **Explicit paths**: passed via CLI (`-e/--extension`) or SDK (`extensions=[...]`)
-- **Entry points**: Python package entry points in group `mini_agent.extensions`
+- **Entry points**: Python package entry points in group `volt.extensions`
 
 ## Manifest Contract (`ExtensionManifest`)
 
@@ -29,7 +29,7 @@ Discovery locations scanned by `ExtensionRuntime`:
   "name": "starter-extension",
   "version": "0.1.0",
   "api_version": ">=1.0.0,<2.0.0",
-  "description": "Starter mini-agent extension template with custom tool and lifecycle observer.",
+  "description": "Starter Volt extension template with custom tool and lifecycle observer.",
   "entrypoint": "__init__.py:activate",
   "permissions": [
     "hooks:read",
@@ -102,7 +102,7 @@ where `priority` defaults to `manifest.load_priority` (`100`), `load_order` refl
 
 ## Authoring Tools with `@tool`
 
-From [`examples/extension_template/__init__.py`](../../examples/extension_template/__init__.py):
+From [`examples/extension_template/__init__.py`](https://github.com/newnol/volt/blob/main/examples/extension_template/__init__.py):
 
 ```python
 from minisweagent.harness.extensions import ExtensionAPI
@@ -131,25 +131,25 @@ def activate(api: ExtensionAPI) -> None:
 
 ```bash
 # Scaffold a new extension directory from the starter template pattern
-mini-agent ext init ./my-ext --name my-ext
+volt ext init ./my-ext --name my-ext
 
 # Validate manifest syntax, semver api_version, and entrypoint
-mini-agent ext validate ./my-ext
+volt ext validate ./my-ext
 
 # Inspect discovered metadata, permissions, and diagnostics
-mini-agent ext inspect ./my-ext
+volt ext inspect ./my-ext
 
 # Enable or disable an extension persistently in extensions_state.json
-mini-agent ext disable my-ext
-mini-agent ext enable my-ext
+volt ext disable my-ext
+volt ext enable my-ext
 
 # Run the template's pytest suite
 .venv/bin/pytest examples/extension_template/test_extension.py
 ```
 
-Example extensions included in [`examples/extensions/`](../../examples/extensions/):
+Example extensions included in [`examples/extensions/`](https://github.com/newnol/volt/tree/main/examples/extensions/):
 
-- [`permission_gate.py`](../../examples/extensions/permission_gate.py) — Fail-closed `tool_call` safety gate blocking destructive command patterns.
-- [`protected_paths.py`](../../examples/extensions/protected_paths.py) — Blocks reads/writes targeting protected benchmark/secret paths.
-- [`git_checkpoint.py`](../../examples/extensions/git_checkpoint.py) — Records session checkpoints on task/tool events.
-- [`cost_telemetry.py`](../../examples/extensions/cost_telemetry.py) — Observes model requests/responses and task metrics.
+- [`permission_gate.py`](https://github.com/newnol/volt/blob/main/examples/extensions/permission_gate.py) — Fail-closed `tool_call` safety gate blocking destructive command patterns.
+- [`protected_paths.py`](https://github.com/newnol/volt/blob/main/examples/extensions/protected_paths.py) — Blocks reads/writes targeting protected benchmark/secret paths.
+- [`git_checkpoint.py`](https://github.com/newnol/volt/blob/main/examples/extensions/git_checkpoint.py) — Records session checkpoints on task/tool events.
+- [`cost_telemetry.py`](https://github.com/newnol/volt/blob/main/examples/extensions/cost_telemetry.py) — Observes model requests/responses and task metrics.

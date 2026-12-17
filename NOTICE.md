@@ -1,6 +1,6 @@
 # Attribution and Notices
 
-This project is forked from and preserves full compatibility with **mini-swe-agent**:
+This project (**Volt**, `https://github.com/newnol/volt`) is forked from and preserves full compatibility with **mini-swe-agent**:
 
 - Repository: https://github.com/SWE-agent/mini-swe-agent
 - Baseline Commit: `04d809ceab9df28f9adaed044884180159172930` (`v2.4.6`)
@@ -15,6 +15,6 @@ The extension system, lifecycle hooks, `SKILL.md` lazy discovery, append-only JS
 - Reference Commit: `8931f28e272c848a624c7530b0be3631dbb305bb`
 - License: MIT License — Copyright (c) 2026 Earendil Inc.
 
-All new Python modules in `src/minisweagent/harness/` and `src/mini_agent/` are original Python implementations designed for empirical research and upstream compatibility; no TypeScript source code from `pi-mono` was copied verbatim.
+All new Python modules in `src/minisweagent/harness/` and `src/volt/` are original Python implementations designed for empirical research and upstream compatibility; no TypeScript source code from `pi-mono` was copied verbatim.
 
 The benchmark conformity, strict context-window clamping, and trajectory integrity scanning concepts are informed by **Harness Leaderboard** (`harness-hub/harness-leaderboard`, Apache-2.0).

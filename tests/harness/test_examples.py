@@ -5,11 +5,11 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
-from mini_agent import create_session
 from minisweagent.harness.extensions import ExtensionRuntime
 from minisweagent.harness.skills import SkillManager
 from minisweagent.harness.tools import ToolExecutor, ToolRegistry
 from minisweagent.models.test_models import DeterministicToolcallModel, make_toolcall_output
+from volt import create_session
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 

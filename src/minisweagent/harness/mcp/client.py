@@ -82,7 +82,7 @@ class MCPClient:
                     {
                         "protocolVersion": "2024-11-05",
                         "capabilities": {},
-                        "clientInfo": {"name": "mini-agent", "version": "1.0.0"},
+                        "clientInfo": {"name": "volt", "version": "1.0.0"},
                     },
                     timeout=timeout,
                 ) or {}

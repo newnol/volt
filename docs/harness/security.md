@@ -1,6 +1,6 @@
 # Security Model
 
-`mini-agent` applies defense-in-depth across project discovery, extension capabilities, tool permissions, host environment isolation, secret redaction, and external MCP integrations.
+`volt` applies defense-in-depth across project discovery, extension capabilities, tool permissions, host environment isolation, secret redaction, and external MCP integrations.
 
 ## 1. Project Trust Gating (`ProjectTrustManager`)
 
@@ -8,10 +8,10 @@ Opening an untrusted repository must not automatically execute project-local cod
 
 `ProjectTrustManager` (`src/minisweagent/harness/security.py`) resolves canonical workspace paths (`cwd.resolve()`) and inspects protected project-local resources:
 
-- `.mini-agent/extensions`
-- `.mini-agent/skills`
-- `.mini-agent/mcp.json`
-- `.mini-agent/settings.json`
+- `.volt/extensions`
+- `.volt/skills`
+- `.volt/mcp.json`
+- `.volt/settings.json`
 - `.agents/skills`
 
 Behavior across operating modes:
@@ -56,7 +56,7 @@ All hardened backends (`SandboxedLocalBackend`, `DockerBackend`, `ModalBackend`,
 - Sensitive dictionary key redaction (`api_key`, `secret`, `password`, `token`, `authorization`, `private_key`, etc.).
 - Dynamic matching against sensitive ambient `os.environ` values (`len >= min_env_secret_length`).
 
-Disable redaction explicitly only when debugging locally (`mini-agent session export --no-redact` or `export_trajectory(..., redact=False)`).
+Disable redaction explicitly only when debugging locally (`volt session export --no-redact` or `export_trajectory(..., redact=False)`).
 
 ## 6. Untrusted MCP Content Isolation
 

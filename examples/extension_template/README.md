@@ -1,10 +1,10 @@
 # Starter Extension Template
 
-Use this directory as a starting point for developing new `mini-agent` extensions, or scaffold one with:
+Use this directory as a starting point for developing new `volt` extensions, or scaffold one with:
 
 ```bash
-mini-agent ext init ./my-extension --name my-extension
-mini-agent ext validate ./my-extension
+volt ext init ./my-extension --name my-extension
+volt ext validate ./my-extension
 ```
 
 ## Files

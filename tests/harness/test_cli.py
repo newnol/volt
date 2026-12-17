@@ -1,4 +1,4 @@
-"""Tests for unified mini-agent CLI subcommands via Typer CliRunner."""
+"""Tests for unified volt CLI subcommands via Typer CliRunner."""
 
 from __future__ import annotations
 
@@ -123,7 +123,9 @@ def test_cli_ext_skill_mcp_config_doctor_and_bench(tmp_path: Path):
     # doctor --json
     doc_res = runner.invoke(app, ["doctor", "--cwd", str(tmp_path), "--config-dir", str(cfg_dir), "--json"])
     assert doc_res.exit_code == 0
-    assert json.loads(doc_res.stdout)["secret_redaction_self_test"] is True
+    doc_data = json.loads(doc_res.stdout)
+    assert doc_data["secret_redaction_self_test"] is True
+    assert doc_data["volt_version"]
 
     # bench verify-baseline + scan
     report_path = tmp_path / "baseline_report.json"

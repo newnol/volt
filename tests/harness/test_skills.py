@@ -67,7 +67,7 @@ def test_project_skill_trust_gate_and_packages(tmp_path: Path):
     user_base = tmp_path / "user_cfg"
     cwd = tmp_path / "repo"
     (user_base / "skills").mkdir(parents=True)
-    proj_skills = cwd / ".mini-agent" / "skills"
+    proj_skills = cwd / ".volt" / "skills"
     _write_skill(
         proj_skills,
         "repo-helper",

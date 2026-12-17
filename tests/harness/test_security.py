@@ -41,8 +41,8 @@ def test_project_trust_manager_fail_closed_and_canonical_ancestors(tmp_path: Pat
 
     project_root = tmp_path / "repo"
     sub_dir = project_root / "packages" / "sub"
-    (project_root / ".mini-agent" / "extensions").mkdir(parents=True)
-    (project_root / ".mini-agent" / "extensions" / "ext.py").write_text("# ext\n", encoding="utf-8")
+    (project_root / ".volt" / "extensions").mkdir(parents=True)
+    (project_root / ".volt" / "extensions" / "ext.py").write_text("# ext\n", encoding="utf-8")
     sub_dir.mkdir(parents=True)
 
     # Non-interactive with protected resources fails closed

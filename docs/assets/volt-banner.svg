@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" fill="none">
+  <style>
+    :root {
+      --bg-canvas: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --border-line: #CBD5E1;
+      --grid-line: #E2E8F0;
+      --ink-main: #0F172A;
+      --ink-sub: #475569;
+      --ink-muted: #64748B;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --amber-text: #B45309;
+      --cyan: #0284C7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-canvas: #0B0F17;
+        --bg-card: #0F172A;
+        --border-line: #1E293B;
+        --grid-line: #131C2B;
+        --ink-main: #F8FAFC;
+        --ink-sub: #94A3B8;
+        --ink-muted: #64748B;
+        --amber: #F59E0B;
+        --amber-soft: rgba(245, 158, 11, 0.14);
+        --amber-text: #FBBF24;
+        --cyan: #38BDF8;
+      }
+    }
+  </style>
+  <defs>
+    <pattern id="grid-adapt" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="var(--grid-line)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect x="2" y="2" width="1276" height="336" rx="22" fill="var(--bg-canvas)" stroke="var(--border-line)" stroke-width="2"/>
+  <rect x="16" y="16" width="1248" height="308" rx="14" fill="url(#grid-adapt)"/>
+
+  <rect x="56" y="54" width="232" height="232" rx="48" fill="var(--bg-card)" stroke="var(--border-line)" stroke-width="2"/>
+  <circle cx="172" cy="170" r="88" stroke="var(--grid-line)" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <path d="M84 198H110V146H126" stroke="var(--cyan)" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M218 146H234V198H260" stroke="var(--cyan)" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M118 118L172 228L226 118" stroke="var(--amber)" stroke-width="21" stroke-linecap="square" stroke-linejoin="miter"/>
+  <circle cx="84" cy="198" r="4.5" fill="var(--cyan)"/>
+  <circle cx="260" cy="198" r="4.5" fill="var(--cyan)"/>
+  <circle cx="172" cy="228" r="4" fill="var(--bg-card)" stroke="var(--amber)" stroke-width="2.5"/>
+
+  <g fill="var(--ink-main)">
+    <path d="M340 104H360L384 168L408 104H428L394 194H374Z"/>
+    <rect x="459" y="113" width="68" height="72" rx="34" stroke="var(--ink-main)" stroke-width="18" fill="none"/>
+    <path d="M562 104H580V176H630V194H562Z"/>
+    <path d="M648 104H726V122H696V194H678V122H648Z"/>
+  </g>
+
+  <rect x="754" y="128" width="166" height="36" rx="18" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="837" y="152" text-anchor="middle" fill="var(--amber-text)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" letter-spacing="1">1 V = 1 J/C</text>
+
+  <text x="340" y="232" fill="var(--ink-main)" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="3">RESEARCH-FIRST EXTENSIBLE AGENT HARNESS</text>
+  <rect x="340" y="256" width="8" height="8" rx="2" fill="var(--amber)"/>
+  <text x="358" y="265" fill="var(--ink-sub)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" letter-spacing="1.4">MINIMAL CORE · TYPED HOOKS · LAZY SKILLS · EMPIRICAL ABLATION</text>
+
+  <g>
+    <rect x="960" y="64" width="264" height="212" rx="14" fill="var(--bg-card)" stroke="var(--border-line)" stroke-width="1.5"/>
+    <line x1="980" y1="170" x2="1204" y2="170" stroke="var(--grid-line)" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="1092" y1="84" x2="1092" y2="256" stroke="var(--grid-line)" stroke-width="1" stroke-dasharray="4 4"/>
+    <path d="M982 208H1024V124H1066L1092 178L1118 124H1160V208H1202" stroke="var(--cyan)" stroke-width="3.5" stroke-linecap="square" stroke-linejoin="miter"/>
+    <circle cx="982" cy="208" r="4" fill="var(--cyan)"/>
+    <circle cx="1092" cy="178" r="4" fill="var(--amber)"/>
+    <circle cx="1202" cy="208" r="4" fill="var(--cyan)"/>
+    <text x="982" y="96" fill="var(--ink-muted)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" letter-spacing="1">ΔV POTENTIAL TRACE</text>
+    <text x="982" y="254" fill="var(--cyan)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">PROFILES: MIN | DEV | RES | CI</text>
+  </g>
+</svg>

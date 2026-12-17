@@ -187,7 +187,7 @@ class SandboxedLocalBackend:
         self.config = config_class(**kwargs)
         self._scratch_dir: Path | None = None
         if self.config.isolate_in_scratch:
-            self._scratch_dir = Path(tempfile.mkdtemp(prefix="mini_agent_scratch_"))
+            self._scratch_dir = Path(tempfile.mkdtemp(prefix="volt_scratch_"))
 
     def _resolve_cwd(self, cwd: str) -> Path:
         default_dir = self._scratch_dir or (Path(self.config.cwd) if self.config.cwd else Path.cwd())
@@ -281,7 +281,7 @@ class DockerBackend:
         self._runner = runner or subprocess.run
         self.logger = logger or logging.getLogger("minisweagent.harness.backends.docker")
         self.container_id: str | None = None
-        self.container_name = f"mini-agent-{uuid.uuid4().hex[:8]}"
+        self.container_name = f"volt-{uuid.uuid4().hex[:8]}"
         if self.config.auto_start:
             self._start_container()
 
@@ -420,7 +420,7 @@ class DockerBackend:
 class ModalBackendConfig(BackendSecurityConfig):
     image: str = "python:3.12-slim"
     cwd: str = "/workspace"
-    app_name: str = "mini-agent-sandbox"
+    app_name: str = "volt-sandbox"
     sandbox_timeout: int = 1800
     auto_start: bool = False
 
@@ -453,7 +453,7 @@ class ModalBackend:
 
     def _start_sandbox(self) -> None:
         if importlib.util.find_spec("modal") is None:
-            raise BackendUnavailableError("Modal SDK is not installed. Install with `pip install mini-swe-agent[modal]`.")
+            raise BackendUnavailableError("Modal SDK is not installed. Install with `pip install volt[modal]`.")
         import modal
 
         spec = self.build_sandbox_spec()
@@ -553,7 +553,7 @@ class KubernetesBackend:
     ) -> None:
         self.config = config_class(**kwargs)
         self._runner = runner or subprocess.run
-        self.pod_name = self.config.pod_name or f"mini-agent-{uuid.uuid4().hex[:8]}"
+        self.pod_name = self.config.pod_name or f"volt-{uuid.uuid4().hex[:8]}"
         self._started = False
         if self.config.auto_start:
             self._start_pod()
@@ -595,8 +595,8 @@ class KubernetesBackend:
                 "name": self.pod_name,
                 "namespace": self.config.namespace,
                 "labels": {
-                    "app": "mini-agent",
-                    "mini-agent/network-policy": (
+                    "app": "volt",
+                    "volt/network-policy": (
                         "isolated" if self.config.network_policy == NetworkPolicy.NONE else "standard"
                     ),
                 },
@@ -638,7 +638,7 @@ class KubernetesBackend:
                 "namespace": self.config.namespace,
             },
             "spec": {
-                "podSelector": {"matchLabels": {"app": "mini-agent"}},
+                "podSelector": {"matchLabels": {"app": "volt"}},
                 "policyTypes": ["Egress"],
                 "egress": egress_rules,
             },

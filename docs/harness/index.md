@@ -1,6 +1,6 @@
-# mini-agent Harness Documentation
+# Volt Harness Documentation
 
-> **mini-agent** extends [`SWE-agent/mini-swe-agent`](https://github.com/SWE-agent/mini-swe-agent) via composition—keeping upstream `minisweagent` intact while adding a Python-native extension runtime, typed lifecycle hooks, lazy `SKILL.md` skills, JSONL session trees, hardened execution backends, optional MCP integration, and an ablation/reproducibility framework.
+> **Volt** (`1 V = 1 J/C`) extends [`SWE-agent/mini-swe-agent`](https://github.com/SWE-agent/mini-swe-agent) via composition—keeping upstream `minisweagent` intact while adding a Python-native extension runtime, typed lifecycle hooks, lazy `SKILL.md` skills, JSONL session trees, hardened execution backends, optional MCP integration, and an ablation/reproducibility framework.
 
 ## Architecture & Vision
 
@@ -17,7 +17,7 @@
 
 ## User & Developer Guides
 
-- [Installation Guide](./installation.md) — Installing `mini-agent` with Python `>= 3.10`, optional extras (`mcp`, `k8s`, `modal`, `dev`), and `.venv` setup.
+- [Installation Guide](./installation.md) — Installing `volt` with Python `>= 3.10`, optional extras (`mcp`, `k8s`, `modal`, `dev`), and `.venv` setup.
 - [Configuration Reference](./configuration.md) — Operating profiles (`minimal`, `developer`, `research`, `ci`), CLI flags, YAML/JSON/key-value overrides, and environment variables.
 - [Extension Development Guide](./extensions.md) — `ExtensionManifest`, `Permission`, `ExtensionAPI`, `HookType` ordering, fault containment, and starter templates.
 - [Python SDK Reference](./sdk.md) — Programmatic usage with `create_session`, `HarnessSession`, `run_task`, and core harness primitives.
@@ -33,28 +33,28 @@
 
 ## Quickstart
 
-### CLI (`mini-agent` & upstream `mini`)
+### CLI (`volt` & upstream `mini`)
 
-Upstream `mini` remains available alongside the harness CLI `mini-agent`:
+Upstream `mini` remains available alongside the harness CLI `volt`:
 
 ```bash
 # Check environment, config, backends, and trust state
-mini-agent doctor
+volt doctor
 
 # Run with the minimal profile (upstream-equivalent Bash-only execution)
-mini-agent run --profile minimal --headless -t "Inspect repo status"
+volt run --profile minimal --headless -t "Inspect repo status"
 
 # Run with developer profile, structured JSON output, and specific extensions
-mini-agent run --profile developer --headless --json -t "Fix failing test"
+volt run --profile developer --headless --json -t "Fix failing test"
 
 # Run reproducible baseline verification
-mini-agent bench verify-baseline --attempts 3
+volt bench verify-baseline --attempts 3
 ```
 
-### Python SDK (`mini_agent`)
+### Python SDK (`volt`)
 
 ```python
-from mini_agent import create_session, run_task
+from volt import create_session, run_task
 
 # One-shot task execution
 result = run_task("Run pytest and summarize failures", profile="ci", headless=True)
@@ -69,6 +69,6 @@ with create_session(profile="developer", cwd=".") as session:
 
 ### Examples & Starter Template
 
-- Starter template: [`examples/extension_template/`](../../examples/extension_template/)
-- Example extensions: [`examples/extensions/`](../../examples/extensions/) (`permission_gate.py`, `protected_paths.py`, `git_checkpoint.py`, `cost_telemetry.py`)
-- Example skills: [`examples/skills/`](../../examples/skills/) (`systematic-debugging`, `empirical-ablation`)
+- Starter template: [`examples/extension_template/`](https://github.com/newnol/volt/tree/main/examples/extension_template/)
+- Example extensions: [`examples/extensions/`](https://github.com/newnol/volt/tree/main/examples/extensions/) (`permission_gate.py`, `protected_paths.py`, `git_checkpoint.py`, `cost_telemetry.py`)
+- Example skills: [`examples/skills/`](https://github.com/newnol/volt/tree/main/examples/skills/) (`systematic-debugging`, `empirical-ablation`)

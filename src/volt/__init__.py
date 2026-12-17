@@ -1,10 +1,10 @@
-"""Top-level Python SDK package for the Research-First Extensible Agent Harness."""
+"""Top-level Python SDK package for Volt — Research-First Extensible Agent Harness."""
 
 import os
 import sys
 from pathlib import Path
 
-if Path(sys.argv[0]).name.startswith("mini-agent") or any(
+if Path(sys.argv[0]).name.startswith("volt") or any(
     flag in sys.argv for flag in ("--json", "--json-stream", "--headless")
 ):
     os.environ.setdefault("MSWEA_SILENT_STARTUP", "1")

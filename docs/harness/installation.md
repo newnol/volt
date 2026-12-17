@@ -1,6 +1,6 @@
 # Installation Guide
 
-`mini-agent` runs on Python **3.10 or higher** and installs alongside upstream `mini-swe-agent` in the same package.
+`volt` runs on Python **3.10 or higher** and installs alongside upstream `mini-swe-agent` CLI entrypoints in the same package.
 
 ## Prerequisites
 
@@ -16,8 +16,8 @@
 Using `uv` (recommended) or `pip`:
 
 ```bash
-git clone https://github.com/SWE-agent/mini-agent.git
-cd mini-agent
+git clone https://github.com/newnol/volt.git
+cd volt
 
 # Create an isolated virtual environment
 python3 -m venv .venv
@@ -30,14 +30,14 @@ pip install -e ".[dev]"
 If using a local pre-created `.venv`, invoke the environment binaries directly:
 
 ```bash
-.venv/bin/mini-agent --help
+.venv/bin/volt --help
 .venv/bin/mini --help
 .venv/bin/pytest --version
 ```
 
 ## Optional Dependency Extras
 
-Extras declared in [`pyproject.toml`](../../pyproject.toml):
+Extras declared in [`pyproject.toml`](https://github.com/newnol/volt/blob/main/pyproject.toml):
 
 | Extra | Packages Added | Purpose |
 | :--- | :--- | :--- |
@@ -58,21 +58,21 @@ pip install -e ".[dev,mcp,k8s]"
 
 `pyproject.toml` registers both upstream commands and the harness CLI:
 
-- `mini-agent` (`mini_agent.cli:app`) — Harness CLI (`run`, `config`, `session`, `ext`, `skill`, `mcp`, `doctor`, `bench`).
+- `volt` (`volt.cli:app`) — Harness CLI (`run`, `config`, `session`, `ext`, `skill`, `mcp`, `doctor`, `bench`).
 - `mini` / `mini-swe-agent` (`minisweagent.run.mini:app`) — Upstream interactive/CLI agent runner.
 - `mini-extra` / `mini-e` (`minisweagent.run.utilities.mini_extra:main`) — Upstream utility subcommands.
 
 ## Verify Installation
 
-Run `mini-agent doctor` and inspect active paths, backends, and trust status:
+Run `volt doctor` and inspect active paths, backends, and trust status:
 
 ```bash
-mini-agent doctor
-mini-agent doctor --json
+volt doctor
+volt doctor --json
 ```
 
 Run the baseline verification suite offline using the deterministic local benchmark suite:
 
 ```bash
-mini-agent bench verify-baseline --attempts 3
+volt bench verify-baseline --attempts 3
 ```

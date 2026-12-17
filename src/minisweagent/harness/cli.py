@@ -1,4 +1,4 @@
-"""Unified Typer CLI for mini-agent: run, config, session, ext, skill, mcp, doctor, bench."""
+"""Unified Typer CLI for Volt: run, config, session, ext, skill, mcp, doctor, bench."""
 
 from __future__ import annotations
 
@@ -43,8 +43,8 @@ from minisweagent.utils.serialize import recursive_merge
 console = Console(highlight=False)
 
 app = typer.Typer(
-    name="mini-agent",
-    help="Research-First Extensible Agent Harness built on mini-swe-agent.",
+    name="volt",
+    help="Volt — Research-First Extensible Agent Harness (1 V = 1 J/C).",
     no_args_is_help=True,
     rich_markup_mode="rich",
     add_completion=False,
@@ -227,6 +227,7 @@ def cmd_config_show(
     trust_mgr = ProjectTrustManager(trust_file=cfg_dir / "trust.json")
     decision = trust_mgr.resolve_trust(resolved_cwd, interactive=False)
     payload = {
+        "volt_version": __version__,
         "mini_swe_agent_version": __version__,
         "global_config_dir": str(cfg_dir),
         "global_env_file": str(global_config_file),
@@ -419,7 +420,7 @@ def cmd_ext_list(
     rt = ExtensionRuntime(disabled_extensions=disabled)
     rt.discover(
         user_dir=cfg_dir / "extensions",
-        project_dir=resolved_cwd / ".mini-agent" / "extensions",
+        project_dir=resolved_cwd / ".volt" / "extensions",
         project_trusted=approve,
     )
     rt.activate_all()
@@ -670,7 +671,7 @@ def cmd_skill_init(dest_dir: Path, name: str = typer.Option(..., "--name")) -> N
 
 
 def _mcp_file_path(local: bool, cwd: Path, cfg_dir: Path) -> Path:
-    return (cwd / ".mini-agent" / "mcp.json") if local else (cfg_dir / "mcp.json")
+    return (cwd / ".volt" / "mcp.json") if local else (cfg_dir / "mcp.json")
 
 
 @mcp_app.command("list")
@@ -685,7 +686,7 @@ def cmd_mcp_list(
     resolved_cwd = (cwd or Path.cwd()).resolve()
     servers, diags = load_mcp_configs(
         user_file=cfg_dir / "mcp.json",
-        project_file=resolved_cwd / ".mini-agent" / "mcp.json",
+        project_file=resolved_cwd / ".volt" / "mcp.json",
         project_trusted=approve,
     )
     payload = {
@@ -763,7 +764,7 @@ def cmd_mcp_inspect(
     cfg_dir = _resolve_config_dir(config_dir)
     servers, _ = load_mcp_configs(
         user_file=cfg_dir / "mcp.json",
-        project_file=(cwd or Path.cwd()).resolve() / ".mini-agent" / "mcp.json",
+        project_file=(cwd or Path.cwd()).resolve() / ".volt" / "mcp.json",
         project_trusted=approve,
     )
     match = next((s for s in servers if s.name == name), None)
@@ -783,7 +784,7 @@ def cmd_mcp_test(
     cfg_dir = _resolve_config_dir(config_dir)
     servers, _ = load_mcp_configs(
         user_file=cfg_dir / "mcp.json",
-        project_file=(cwd or Path.cwd()).resolve() / ".mini-agent" / "mcp.json",
+        project_file=(cwd or Path.cwd()).resolve() / ".volt" / "mcp.json",
         project_trusted=approve,
     )
     match = next((s for s in servers if s.name == name), None)
@@ -822,14 +823,14 @@ def cmd_doctor(
     ext_rt = ExtensionRuntime(disabled_extensions=set(_load_ext_state(cfg_dir)["disabled"]))
     ext_rt.discover(
         user_dir=cfg_dir / "extensions",
-        project_dir=resolved_cwd / ".mini-agent" / "extensions",
+        project_dir=resolved_cwd / ".volt" / "extensions",
         project_trusted=trust.trusted,
     )
     skill_mgr = SkillManager()
     skill_mgr.discover_standard_locations(cwd=resolved_cwd, user_config_dir=cfg_dir, project_trusted=trust.trusted)
     mcp_servers, mcp_diags = load_mcp_configs(
         user_file=cfg_dir / "mcp.json",
-        project_file=resolved_cwd / ".mini-agent" / "mcp.json",
+        project_file=resolved_cwd / ".volt" / "mcp.json",
         project_trusted=trust.trusted,
     )
 
@@ -847,6 +848,7 @@ def cmd_doctor(
 
     report = {
         "python_version": sys.version.split()[0],
+        "volt_version": __version__,
         "mini_swe_agent_version": __version__,
         "litellm_version": importlib.metadata.version("litellm"),
         "config_dir": str(cfg_dir),
@@ -871,7 +873,7 @@ def cmd_doctor(
     if json_output:
         _emit_json(report)
         return
-    console.print("[bold green]mini-agent doctor[/bold green]")
+    console.print("[bold yellow]volt doctor[/bold yellow]")
     console.print(json.dumps(report, indent=2))
 
 

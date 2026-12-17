@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="volt-amber" x1="140" y1="144" x2="372" y2="384" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="volt-cyan" x1="60" y1="256" x2="452" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Instrument background -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="#0B0F17" stroke="#1E293B" stroke-width="6"/>
+
+  <!-- Subtle equipotential reference ring -->
+  <circle cx="256" cy="256" r="182" stroke="#1E293B" stroke-width="2" stroke-dasharray="10 10"/>
+
+  <!-- Polarity indicators (+ / -) -->
+  <path d="M96 92V116M84 104H108" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+  <path d="M404 104H428" stroke="#38BDF8" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Step potential leads entering and leaving the geometric V -->
+  <path d="M62 316H118V204H154" stroke="url(#volt-cyan)" stroke-width="14" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M358 204H394V316H450" stroke="url(#volt-cyan)" stroke-width="14" stroke-linecap="square" stroke-linejoin="miter"/>
+
+  <!-- Bold geometric V potential glyph -->
+  <path d="M138 144L256 382L374 144" stroke="url(#volt-amber)" stroke-width="46" stroke-linecap="square" stroke-linejoin="miter"/>
+
+  <!-- Terminal nodes -->
+  <circle cx="62" cy="316" r="10" fill="#38BDF8"/>
+  <circle cx="450" cy="316" r="10" fill="#38BDF8"/>
+  <circle cx="256" cy="382" r="9" fill="#0B0F17" stroke="#FBBF24" stroke-width="5"/>
+</svg>

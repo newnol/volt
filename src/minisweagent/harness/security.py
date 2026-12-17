@@ -39,10 +39,10 @@ _SECRET_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 )
 
 _PROTECTED_PROJECT_RELPATHS = (
-    ".mini-agent/extensions",
-    ".mini-agent/skills",
-    ".mini-agent/mcp.json",
-    ".mini-agent/settings.json",
+    ".volt/extensions",
+    ".volt/skills",
+    ".volt/mcp.json",
+    ".volt/settings.json",
     ".agents/skills",
 )
 
