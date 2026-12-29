@@ -172,7 +172,7 @@ class HarnessAgent:
         self.metrics = RunMetrics(phase=ExecutionPhase.INITIALIZING)
         self._set_phase(ExecutionPhase.INITIALIZING)
         self.extra_template_vars |= {"task": task, **kwargs}
-        self.messages = []
+        self.messages = self.session_manager.restore_context() if self.session_manager is not None else []
 
         if self.hook_bus is not None:
             user_input = self._emit_hook("user_input", {"task": task, "kwargs": kwargs, "abort": False, "reason": ""})
@@ -190,9 +190,16 @@ class HarnessAgent:
             task = user_input.get("task", task)
             self.extra_template_vars["task"] = task
 
+        if not self.messages or self.messages[0].get("role") != "system":
+            system_message = self.model.format_message(
+                role="system", content=self._render_template(self.config.system_template)
+            )
+            if self.messages:
+                self.messages.insert(0, system_message)
+            else:
+                self.add_messages(system_message)
         self.add_messages(
-            self.model.format_message(role="system", content=self._render_template(self.config.system_template)),
-            self.model.format_message(role="user", content=self._render_template(self.config.instance_template)),
+            self.model.format_message(role="user", content=self._render_template(self.config.instance_template))
         )
         self._set_phase(ExecutionPhase.RUNNING)
         self._emit_hook("task_start", {"task": task})
@@ -352,7 +359,7 @@ class HarnessAgent:
     def execute_actions(self, message: dict[str, Any]) -> list[dict[str, Any]]:
         """Execute actions from a model message and record observations."""
         actions = message.get("extra", {}).get("actions", [])
-        if self.hook_bus is None and self.tool_executor is None:
+        if self.hook_bus is None and self.tool_executor is None and self.session_manager is None:
             outputs = [self.env.execute(action) for action in actions]
             self.metrics.tool_calls += len(outputs)
             return self.add_messages(*self.model.format_observation_messages(message, outputs, self.get_template_vars()))
@@ -362,8 +369,8 @@ class HarnessAgent:
             try:
                 outputs.append(self._execute_single_action(action))
             except Submitted as e:
+                submission = e.messages[0].get("extra", {}).get("submission", "")
                 if self.hook_bus is not None:
-                    submission = e.messages[0].get("extra", {}).get("submission", "")
                     verdict = self._emit_hook(
                         "output_validate",
                         {"submission": submission, "accepted": True, "feedback": ""},
@@ -380,6 +387,8 @@ class HarnessAgent:
                         )
                         continue
                     e._validated = True  # type: ignore[attr-defined]
+                if self.session_manager is not None:
+                    outputs.append({"output": submission, "returncode": 0, "exception_info": ""})
                 if outputs:
                     self.add_messages(
                         *self.model.format_observation_messages(message, outputs, self.get_template_vars())

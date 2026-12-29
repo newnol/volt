@@ -282,7 +282,8 @@ def create_session(
 
     tool_registry: ToolRegistry | None = None
     tool_executor: ToolExecutor | None = None
-    if not active_profile.bash_only or has_custom_tools or has_custom_mcp:
+    confirm_bash = active_profile.confirmation_mode == "confirm"
+    if not active_profile.bash_only or has_custom_tools or has_custom_mcp or confirm_bash:
         tool_registry = ToolRegistry(bash_only=active_profile.bash_only)
         register_builtin_tools(tool_registry, workspace_root=resolved_cwd, skill_manager=skill_mgr)
         for custom_tool in tools or []:
@@ -291,21 +292,20 @@ def create_session(
         def _default_confirm(spec: ToolSpec, args: dict[str, Any]) -> bool:
             if active_profile.confirmation_mode == "yolo":
                 return True
-            if approval_callback is not None:
+            if spec.permission != ToolPermission.DENY and approval_callback is not None:
                 return approval_callback(spec, args)
             return False
 
+        permission_overrides: dict[str, ToolPermission] = {}
+        if confirm_bash:
+            permission_overrides["bash"] = ToolPermission.CONFIRM
+        elif active_profile.confirmation_mode == "yolo":
+            permission_overrides = {t.name: ToolPermission.ALLOW for t in tool_registry.list_tools()}
         tool_executor = ToolExecutor(
             tool_registry,
             approval_callback=_default_confirm,
-            non_interactive=(
-                active_profile.headless and active_profile.confirmation_mode == "strict_allowlist"
-            ),
-            permission_overrides=(
-                {t.name: ToolPermission.ALLOW for t in tool_registry.list_tools()}
-                if active_profile.confirmation_mode == "yolo"
-                else None
-            ),
+            non_interactive=(active_profile.headless and active_profile.confirmation_mode == "strict_allowlist"),
+            permission_overrides=permission_overrides,
         )
 
     ext_runtime: ExtensionRuntime | None = None

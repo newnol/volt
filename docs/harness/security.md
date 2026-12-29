@@ -36,7 +36,7 @@ Every `ToolSpec` declares a `ToolPermission`:
 
 Profile alignment:
 
-- `developer`: `confirmation_mode="confirm"`
+- `developer`: `confirmation_mode="confirm"`. Volt asks before each Bash command in an interactive terminal. With `--headless`, `--json`, `--json-stream`, or piped input, Bash is blocked unless you explicitly opt in with `--yolo`. Python SDK callers can supply an `approval_callback`.
 - `ci`: `confirmation_mode="strict_allowlist"`
 - `minimal` / `research`: `confirmation_mode="yolo"` (within an isolated benchmark/sandbox workspace)
 

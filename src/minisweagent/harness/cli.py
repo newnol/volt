@@ -38,6 +38,7 @@ from minisweagent.harness.sdk import create_session
 from minisweagent.harness.security import ProjectTrustManager, SecretRedactor
 from minisweagent.harness.sessions import SessionManager
 from minisweagent.harness.skills import SkillManager, load_skill_file
+from minisweagent.harness.tools import ToolSpec
 from minisweagent.models.test_models import DeterministicToolcallModel, make_toolcall_output
 from minisweagent.utils.serialize import recursive_merge
 
@@ -134,8 +135,9 @@ def cmd_run(
     config_dir: Path | None = typer.Option(None, "--config-dir", hidden=True),
 ) -> None:
     """Execute a task using the selected operating profile, extensions, and backend."""
+    is_headless = headless or json_output or json_stream or BUILTIN_PROFILES[profile].headless or not sys.stdin.isatty()
     if task is None:
-        if headless or json_output or json_stream or not sys.stdin.isatty():
+        if is_headless:
             task = sys.stdin.read().strip()
         else:
             task = typer.prompt("Task")
@@ -168,7 +170,10 @@ def cmd_run(
     if model_cfg.get("model_class") == "deterministic" and model_cfg.get("outputs"):
         resolved_model = DeterministicToolcallModel(**{k: v for k, v in model_cfg.items() if k != "model_class"})
 
-    is_headless = headless or json_output or json_stream
+    def confirm_tool(spec: ToolSpec, arguments: dict[str, Any]) -> bool:
+        detail = repr(arguments["command"]) if spec.name == "bash" else repr(arguments)
+        return typer.confirm(f"Allow {spec.name} to run {detail}?", default=False, err=True)
+
     if json_output or json_stream:
         _silence_logs_for_json()
     with create_session(
@@ -185,6 +190,7 @@ def cmd_run(
         bash_only=bash_only,
         headless=is_headless,
         yolo=yolo,
+        approval_callback=None if is_headless else confirm_tool,
         config_overrides={"agent": agent_cfg},
         user_config_dir=config_dir,
     ) as session:
@@ -202,6 +208,8 @@ def cmd_run(
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_text(json.dumps(traj, indent=2, default=str), encoding="utf-8")
 
+        status = result.get("exit_status", "")
+        succeeded = status == "Submitted"
         if json_output or session.profile.structured_json_output:
             _emit_json(
                 {
@@ -213,9 +221,15 @@ def cmd_run(
                 }
             )
         elif not json_stream:
-            console.print(f"[bold green]Completed[/bold green] ({result.get('exit_status', '')})")
+            if succeeded:
+                console.print(f"[bold green]Completed[/bold green] ({status})")
+            else:
+                console.print(f"[bold red]Stopped[/bold red] ({status})")
             if sub := result.get("submission"):
                 console.print(sub)
+
+    if not succeeded:
+        raise typer.Exit(1)
 
 
 @config_app.command("show")

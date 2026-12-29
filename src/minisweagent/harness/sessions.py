@@ -344,6 +344,38 @@ class SessionManager:
                 messages.append(dict(entry.message))  # type: ignore[attr-defined]
         return messages
 
+    def restore_context(self) -> list[dict[str, Any]]:
+        """Restore the active branch as a conversation the model can continue."""
+        messages: list[dict[str, Any]] = []
+        pending: dict[str, dict[str, Any]] = {}
+        missing = "No result was recorded for this historical tool call."
+        for message in self.reconstruct_messages():
+            role = message.get("role")
+            if role == "tool" or message.get("type") == "function_call_output":
+                call_id = message.get("tool_call_id") or message.get("call_id")
+                if pending.pop(call_id, None) is not None:
+                    messages.append(message)
+                continue
+
+            messages.extend(pending.values())
+            pending.clear()
+            if role == "exit" or (role == "system" and messages):
+                continue
+            messages.append(message)
+
+            # Earlier versions did not record a tool result when Bash submitted the task.
+            for call in message.get("tool_calls") or []:
+                call_id = call["id"]
+                pending[call_id] = {"role": "tool", "tool_call_id": call_id, "content": missing}
+            if message.get("object") == "response":
+                for item in message.get("output") or []:
+                    if item.get("type") == "function_call":
+                        call_id = item.get("call_id") or item["id"]
+                        pending[call_id] = {"type": "function_call_output", "call_id": call_id, "output": missing}
+
+        messages.extend(pending.values())
+        return messages
+
     def export_session(self, dest_path: Path, *, redact: bool = True) -> Path:
         resolved = dest_path.resolve()
         resolved.parent.mkdir(parents=True, exist_ok=True)

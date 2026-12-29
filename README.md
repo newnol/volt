@@ -70,8 +70,8 @@ volt doctor
 # Upstream-equivalent Bash-only baseline run
 volt run --profile minimal --headless -t "Inspect repo status"
 
-# Developer workflow with JSON telemetry
-volt run --profile developer --headless --json -t "Fix failing test"
+# Developer workflow with Bash confirmation
+volt run --profile developer -t "Fix failing test"
 
 # Extensions, skills, MCP, and persistent sessions
 volt ext list
