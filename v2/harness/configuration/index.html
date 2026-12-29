@@ -18,7 +18,7 @@
       
       
       <link rel="icon" href="../../assets/volt-mark.svg">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.3">
     
     
       
@@ -68,7 +68,7 @@
     
       <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -682,6 +682,17 @@
     <span class="md-ellipsis">
       
         Operating Profiles (BUILTIN_PROFILES)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#continuing-a-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Continuing a Run
       
     </span>
   </a>
@@ -3356,6 +3367,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#continuing-a-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Continuing a Run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#configuration-locations" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3561,6 +3583,9 @@
 <div class="highlight"><pre><span></span><code>volt<span class="w"> </span>config<span class="w"> </span>profiles
 volt<span class="w"> </span>config<span class="w"> </span>profiles<span class="w"> </span>--json
 </code></pre></div>
+<h2 id="continuing-a-run">Continuing a Run</h2>
+<p>Use <code>volt run --resume SESSION_ID -t "Follow-up task"</code> to continue the session's active branch. Use <code>volt session list</code> to find the ID. Saved turns and tool results are included in the model's context.</p>
+<p>For scripts, <code>volt run</code> exits with code 0 on submission and code 1 when the agent stops without submitting. JSON output and trajectory export remain available for stopped runs.</p>
 <h2 id="configuration-locations">Configuration Locations</h2>
 <ol>
 <li><strong>Upstream Global Config Directory</strong> (<code>minisweagent.global_config_dir</code>):
