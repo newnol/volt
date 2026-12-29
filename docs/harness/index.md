@@ -45,8 +45,8 @@ volt doctor
 # Run with the minimal profile (upstream-equivalent Bash-only execution)
 volt run --profile minimal --headless -t "Inspect repo status"
 
-# Run with developer profile, structured JSON output, and specific extensions
-volt run --profile developer --headless --json -t "Fix failing test"
+# Developer workflow with Bash confirmation
+volt run --profile developer -t "Fix failing test"
 
 # Run reproducible baseline verification
 volt bench verify-baseline --attempts 3

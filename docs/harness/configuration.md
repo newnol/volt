@@ -31,6 +31,12 @@ volt config profiles
 volt config profiles --json
 ```
 
+## Continuing a Run
+
+Use `volt run --resume SESSION_ID -t "Follow-up task"` to continue the session's active branch. Use `volt session list` to find the ID. Saved turns and tool results are included in the model's context.
+
+For scripts, `volt run` exits with code 0 on submission and code 1 when the agent stops without submitting. JSON output and trajectory export remain available for stopped runs.
+
 ## Configuration Locations
 
 1. **Upstream Global Config Directory** (`minisweagent.global_config_dir`):

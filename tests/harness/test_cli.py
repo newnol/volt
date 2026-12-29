@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import json
+import os
+import subprocess
 import sys
 from pathlib import Path
 
+import pytest
 from typer.testing import CliRunner
 
 from minisweagent.harness.cli import app
+from minisweagent.harness.sessions import SessionManager
 from minisweagent.models.test_models import make_toolcall_output
 
 runner = CliRunner()
@@ -134,3 +138,157 @@ def test_cli_ext_skill_mcp_config_doctor_and_bench(tmp_path: Path):
     report_data = json.loads(bench_res.stdout)
     assert report_data["aggregates"]["harness_minimal"]["task_success_rate"] == 1.0
     assert runner.invoke(app, ["bench", "report", str(report_path)]).exit_code == 0
+
+
+def _bash_reply(command: str, call_id: str) -> dict:
+    return make_toolcall_output(
+        None,
+        [
+            {
+                "id": call_id,
+                "type": "function",
+                "function": {"name": "bash", "arguments": json.dumps({"command": command})},
+            }
+        ],
+        [{"tool_name": "bash", "command": command, "tool_call_id": call_id}],
+    )
+
+
+def test_cli_resume_restores_legacy_branch_and_submitted_output(tmp_path: Path):
+    sessions_dir = tmp_path / "sessions"
+    original = SessionManager.create(sessions_dir, cwd=tmp_path)
+    original.append_message({"role": "system", "content": "Original system prompt"})
+    original.append_message({"role": "user", "content": "Original user request"})
+    checkpoint = original.checkpoint("before-branch")
+    original.append_message({"role": "user", "content": "Off-branch content"})
+    original.rewind_to_checkpoint(checkpoint.id)
+    legacy_reply = _bash_reply("echo legacy", "legacy")
+    original.append_message(legacy_reply)
+
+    cfg_file = tmp_path / "model.json"
+    submitted = _bash_reply("echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT; echo latest-answer", "new")
+    cfg_file.write_text(json.dumps({"model": {"model_class": "deterministic", "outputs": [submitted]}}))
+    args = [
+        "run",
+        "--config-dir",
+        str(tmp_path / "config"),
+        "--cwd",
+        str(tmp_path),
+        "--session-dir",
+        str(sessions_dir),
+        "--resume",
+        original.header.id,
+        "--json-stream",
+        "--yolo",
+        "-c",
+        str(cfg_file),
+    ]
+
+    for task in ("First follow-up", "Second follow-up"):
+        result = runner.invoke(app, [*args, "-t", task])
+        assert result.exit_code == 0, result.output
+        events = [json.loads(line) for line in result.stdout.splitlines()]
+        messages = next(event["data"]["messages"] for event in events if event["event"] == "ModelRequestEvent")
+        assert [m["content"] for m in messages if m["role"] == "system"] == ["Original system prompt"]
+        assert [m["content"] for m in messages if m["role"] == "user"] == (
+            ["Original user request", task]
+            if task == "First follow-up"
+            else ["Original user request", "First follow-up", task]
+        )
+        legacy_observation = next(m for m in messages if m.get("tool_call_id") == "legacy")
+        assert legacy_observation["role"] == "tool"
+        assert "No result was recorded" in legacy_observation["content"]
+        if task == "Second follow-up":
+            assert any(m.get("tool_call_id") == "new" and "latest-answer" in m["content"] for m in messages)
+
+
+@pytest.mark.parametrize(
+    ("profile", "mode", "allows_bash"),
+    [
+        ("developer", "--json", False),
+        ("developer", "--json-stream", False),
+        ("developer", "--headless", False),
+        ("ci", "--json", True),
+    ],
+)
+def test_cli_headless_bash_policy_and_limit_exit_code(tmp_path: Path, profile: str, mode: str, allows_bash: bool):
+    cfg_file = tmp_path / "model.json"
+    command = "echo touched > marker"
+    cfg_file.write_text(
+        json.dumps({"model": {"model_class": "deterministic", "outputs": [_bash_reply(command, "mark")]}})
+    )
+    output = tmp_path / "trajectory.json"
+    result = runner.invoke(
+        app,
+        [
+            "run",
+            "-t",
+            "Create marker",
+            "--profile",
+            profile,
+            "--cwd",
+            str(tmp_path),
+            "--config-dir",
+            str(tmp_path / "config"),
+            "--bash-only",
+            "--step-limit",
+            "1",
+            "-c",
+            str(cfg_file),
+            "-o",
+            str(output),
+            mode,
+        ],
+    )
+    assert result.exit_code == 1, result.output
+    assert (tmp_path / "marker").exists() == allows_bash
+    assert ("was not approved" in output.read_text()) != allows_bash
+    if mode == "--json":
+        assert json.loads(result.stdout)["result"]["exit_status"] == "LimitsExceeded"
+    elif mode == "--json-stream":
+        events = [json.loads(line) for line in result.stdout.splitlines()]
+        assert events[-1]["data"]["result"]["exit_status"] == "LimitsExceeded"
+    else:
+        assert "Stopped (LimitsExceeded)" in result.stdout
+
+
+def test_cli_terminal_prompts_for_bash_in_bash_only_mode(tmp_path: Path):
+    pty = pytest.importorskip("pty")
+    cfg_file = tmp_path / "model.json"
+    denied = "echo touched > denied-marker"
+    approved = "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT; echo approved"
+    outputs = [_bash_reply(denied, "denied"), _bash_reply(approved, "approved")]
+    cfg_file.write_text(json.dumps({"model": {"model_class": "deterministic", "outputs": outputs}}))
+    master, terminal = pty.openpty()
+    try:
+        os.write(master, b"\ny\n")
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "volt.cli",
+                "run",
+                "--bash-only",
+                "--no-approve",
+                "-t",
+                "Check approval",
+                "--config-dir",
+                str(tmp_path / "config"),
+                "--cwd",
+                str(tmp_path),
+                "-c",
+                str(cfg_file),
+            ],
+            stdin=terminal,
+            capture_output=True,
+            text=True,
+            timeout=45,
+        )
+    finally:
+        os.close(terminal)
+        os.close(master)
+    assert result.returncode == 0, result.stderr
+    assert f"Allow bash to run {denied!r}? [y/N]" in result.stderr
+    assert f"Allow bash to run {approved!r}? [y/N]" in result.stderr
+    assert not (tmp_path / "denied-marker").exists()
+    assert "Completed (Submitted)" in result.stdout
